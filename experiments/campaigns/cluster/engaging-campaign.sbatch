@@ -51,6 +51,7 @@ SERVER_JSON=$POOL/server-${SLURM_JOB_ID}.json
   printf ' "models": "%s"}\n' "$(ol list | tail -n +2 | awk '{print $1"="$2}' | tr '\n' ' ')"
 } > "$SERVER_JSON"
 export WEBAGENTS_ROOT=/tmp/${USER}-webagents-${SLURM_JOB_ID}
+export WEBAGENTS_SKIP_DETECTOR=${WEBAGENTS_SKIP_DETECTOR:-1}  # no FW-detector in T32c's series
 bash "$POOL/setup-node-local.sh" "$POOL/t32c.bundle" "$COMMIT"
 # A preempted or timed-out job left its results in the pool: start from them (the shards resume).
 mkdir -p "$WEBAGENTS_ROOT/repo/experiments/injection_campaign/results"
