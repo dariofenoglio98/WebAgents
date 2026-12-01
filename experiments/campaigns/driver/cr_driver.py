@@ -179,6 +179,8 @@ def route_of(rung: Rung | None) -> dict:
         "timeout_seconds": rung.timeout_seconds,
         # D-361's rate-limit policy, the same numbers as `Py`'s and `FW`'s (hosted rungs only).
         "rate_limit": RATE_LIMIT_RETRY if rung.provider == "openai" else None,
+        # The person's statement that the model reasons (T32c, D-744), as Settings makes it.
+        **({"reasoning": rung.stated_reasoning} if rung.stated_reasoning is not None else {}),
     }
 
 

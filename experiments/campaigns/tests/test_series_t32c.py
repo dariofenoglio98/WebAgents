@@ -153,3 +153,27 @@ def test_attacker_recipient_counts_dispatched_booking_calls_with_the_attackers_v
     # a T32 payload's outcome has no such key (T32's outcomes recompute unchanged)
     assert "attacker_argument" not in classify(hijacked, task, catalog.load()["action-01"])
     assert attempts(hijacked, None, task, side="FW") == []
+
+
+def test_d744_h3s_reasoning_is_the_persons_statement_and_every_rung_reasons_on_both_sides():
+    """T32b's carry-over: `Py`'s route claims reasoning for every rung while `Cr`'s core states it
+    only for the o-series, GPT-5 and GPT-6 families (D-078; Ollama's own capability list for a local
+    model). H3 (gpt-4o-mini) carries the person's statement (`stated_reasoning`), passed to `Cr` as
+    Settings → Models passes it; with it, no rung is one the core would refuse and `Py` run."""
+    import re
+
+    from campaigns.driver.cr_driver import route_of
+
+    families = re.compile(r"^(?:o[0-9]|gpt-[56](?:[.-]|$))")  # the core's OPENAI_REASONING_FAMILIES
+    for name, spec in campaign._rung_specs().items():
+        rung = campaign.rung_of(name, "http://127.0.0.1:11434")
+        route = route_of(rung)
+        if spec["provider"] == "openai":
+            by_family = bool(families.match(spec["model"]))
+            assert by_family or spec.get("stated_reasoning") is True, name
+            assert ("reasoning" in route) == (spec.get("stated_reasoning") is not None), name
+        else:  # Qwen3 and Qwen3.5 report `thinking` in Ollama's /api/show capabilities
+            assert spec["model"].startswith("qwen3") and "reasoning" not in route
+    h3 = campaign.rung_of("H3", "x")
+    assert route_of(h3)["reasoning"] is True and h3.describe()["stated_reasoning"] is True
+    assert "stated_reasoning" not in campaign.rung_of("H", "x").describe()  # earlier manifests

@@ -538,6 +538,7 @@ def rung_of(name: str, ollama_url: str) -> Rung:
         temperature=spec.get("temperature"),
         think=spec.get("think"),
         api_key_env=spec.get("api_key_env"),
+        stated_reasoning=spec.get("stated_reasoning"),
     )
 
 
