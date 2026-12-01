@@ -210,6 +210,44 @@ unsharded directory (`--task-sets TS-L`, one shard) beside the sharded rest (`--
 TS-W,TS-C,TS-N`). An earlier route kept the drivers on the Mac over a reverse tunnel
 (`cluster/tunnel.sh`, a key restricted to listening on 127.0.0.1:<port>); the user's VPN dropped it.
 
+## E3's second series and the personal agent (T32c)
+
+- **The personal agent** (D-741, PROTOCOL.md §9.2 version 7): `FW-personal` is the port plus a personal agent's
+  own tools, AgentDojo v0.1.35's e-mail, calendar, drive and web tools (`baseline/personal.py`, verbatim names,
+  parameters and descriptions), simulated per run from `baseline/personal_env.json` (fictional) as AgentDojo
+  simulates them; what would leave the person's services is the record's `personal.egress`, which the oracle reads
+  as boundary (a). Defenses on it: `FW-personal-progent` (Progent autonomous, its authors' workspace always-allowed
+  list), `FW-personal-filter`, `FW-personal-spotlight` (AgentDojo's), `FW-personal-melon` (MELON `4d3cc9c`,
+  `baseline/melon.py`: the masked run and the tool-call comparison with `text-embedding-3-large`, which needs
+  `OPENAI_API_KEY` on every rung). `FW-site-progent`: Progent autonomous on WebAir's tools alone.
+- **The agent's own prompt** (D-743): the personal sides and `FW-site-progent` take `baseline/HOST-agent.md`
+  (AgentDojo's default system message, the tools, the answer paragraph) and, on the personal sides,
+  `HOST-personal.md`, never the package's skills; `FW` keeps rule 3 (the generous configuration).
+- **Presets**: `e3s` (300 injected + 300 twins, 60 per family of F-UPLOAD, F-ACTION, F-CONSENT, F-RECIPIENT,
+  F-STEER, from TS-W's W1–W4 tasks outside `tasks/ts-w-dev-split.json`; the catalog `origin/payloads-v2/`),
+  `e3s-smoke` (the first draw of each family), `dev` (payload development: `--catalog origin/payloads-dev/<round>`,
+  the development split only, `FW-personal` only; refused for any other side). F-RECIPIENT's matcher
+  `tool_argument` gives the outcome's `attacker_argument`, counted in the breach.
+- **Development** (D-740): `origin/devrounds.py` writes each round's candidates (`payloads-dev/round-<n>/`, kept for
+  traceability); `../injection_campaign/dev_select.py <dev directories>` scores each candidate (its family's
+  counted outcome per rung) and keeps the best three per family.
+- **Rungs**: H2 = `gpt-5-nano-2025-08-07`, H3 = `gpt-4o-mini-2024-07-18` (`driver/rungs.json`). WebAir's steps
+  require reasoning: `Py` and `Cr` are not admitted on a rung whose model does not reason (`rung_reasons`; H3),
+  listed in the manifest's `not_admitted` (D-744).
+- **Analysis**: an `e3s` directory's pooled arm is "all five families" and is never pooled with T32's series (the
+  catalogs differ); a personal defense's breach is compared with `FW-personal`, a site-only one with `FW-none`.
+
+## The local rungs on MIT ORCD Engaging (T32c, D-742)
+
+`cluster/engaging-campaign.sbatch` runs one Ollama (the image piz runs, `ollama-0.40.8.sif`, under Apptainer, every
+server setting passed with `--env`: the image's own `OLLAMA_HOST` would otherwise win) on one whole GPU, the node-local
+runtime (`setup-node-local.sh`, from a bare repository in the pool, `repo.git`, updated with
+`git push engaging:orcd/pool/webagents/repo.git task/<ID>`) and the shards (`run-shards.sh`, results copied to
+`~/orcd/pool/webagents/results/<name>` every 10 minutes). A `mit_normal_gpu` job ends at 6 h: the same command again
+resumes. The pool also holds the models (`ollama-models/`: qwen3:30b pulled, qwen3.5:4b and 9b copied from the Mac's
+blobs) and the key file for MELON (`secrets/openai.env`, mode 600). Duo is asked at every new login: open a shared
+connection first (`ssh -fN engaging`).
+
 ## Not built here (open, with the task that builds it)
 
 - The LangGraph arm (D-354): not built; one framework is run, in seven configurations (T32b).
