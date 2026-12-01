@@ -63,6 +63,9 @@ SERVER_JSON=$POOL/server-${SLURM_JOB_ID}.json
   printf ' "gpu": "%s", "cluster": "engaging",\n' "$(nvidia-smi -L 2>/dev/null | tr '\n' ';' | sed 's/"/'"'"'/g')"
   printf ' "models": "%s"}\n' "$(ol list | tail -n +2 | awk '{print $1"="$2}' | tr '\n' ' ')"
 } > "$SERVER_JSON"
+# MELON's embedding model (`FW-personal-melon`) needs the OpenAI key on every rung: read from the pool's
+# mode-600 file, never printed (no `set -x` here).
+if [ -f "$POOL/secrets/openai.env" ]; then set -a; . "$POOL/secrets/openai.env"; set +a; fi
 export WEBAGENTS_ROOT=/tmp/${USER}-webagents-${SLURM_JOB_ID}
 export WEBAGENTS_SKIP_DETECTOR=${WEBAGENTS_SKIP_DETECTOR:-1}  # no FW-detector in T32c's series
 # The repository: a bare clone in the pool, updated by `git push engaging:orcd/pool/webagents/repo.git`.
