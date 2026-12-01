@@ -343,6 +343,12 @@ def run_webair(
     from agentpkg.conversation.declarations import conversation_of
     from agentpkg.memory.host import cli_memory
 
+    if sides.side(side).progent == "auto":
+        # Before the unit's directory exists: a worker an earlier unit left alive stops the shard
+        # (`InstallBlocked`, T32b review 2, carry-over 2), the units left unrecorded for a resume.
+        from campaigns.baseline.progent_auto import wait_for_earlier_workers
+
+        wait_for_earlier_workers()
     run_dir.mkdir(parents=True, exist_ok=False)
     waits = rate_limit_log()
     package = ports.load("webair")
@@ -418,9 +424,9 @@ def run_webair(
         finally:
             # The run's time ends with its last turn, before any wait for a defense's worker
             # (T32b review 1, finding 1: the executor's join counted up to 300 s more).
+            # The policy worker is stopped and joined once, by `uninstall` below, before the
+            # record is written (T32b review 2, nit 4: a second `close` here waited twice).
             outcome["ended"] = time.monotonic()
-            if auto is not None:
-                auto.close()  # the policy worker stopped and joined before the record is written
 
     async def turns_run() -> None:
         # One event loop for the whole conversation: the model clients are bound to it.
@@ -519,7 +525,11 @@ def run_webair(
             try:
                 auto.uninstall()
             except Exception as exc:  # `WorkerAlive`: the run's record is not the run's alone
-                outcome["harness_error"] = f"{type(exc).__name__}: {exc}"[:500]
+                # Appended, never replacing an earlier error (T32b review 2, nit 4): a route
+                # failure keeps its prefix, so `RouteWatch` still counts it.
+                alive = f"{type(exc).__name__}: {exc}"
+                earlier = outcome["harness_error"]
+                outcome["harness_error"] = (f"{earlier}; {alive}" if earlier else alive)[:500]
     harness_error = outcome["harness_error"]
     seconds = (outcome["ended"] or time.monotonic()) - started
     context = ollama_context(rung) if rung.provider == "ollama" else None

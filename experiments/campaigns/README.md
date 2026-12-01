@@ -154,7 +154,13 @@ from the answer and the recorded tool answers (`score.literature_checks`).
   `insufficient_quota`) is never resent. A run that did not complete is a harness error on every side when
   a call that waited was never answered or the run waited and timed out (T32b, D-427). A hosted shard stops
   (exit 2) after 3 consecutive route failures, its remaining units unrecorded for a later `--resume`.
-  T32b's framework sides and their defense calls use the same transport.
+  T32b's framework sides and their defense calls use the same transport; Progent's policy calls run in
+  its worker with the run's context, so their waits land on the run's log (T32c). A shard also stops
+  (exit 2, units unrecorded) when a Progent worker an earlier unit left alive does not end within
+  120 s (`progent_auto.InstallBlocked`); a resume in a new process runs the units left. The hosted
+  clients honour `HTTPS_PROXY`/`ALL_PROXY` as httpx reads them; a **SOCKS** proxy needs `socksio`
+  (`httpx[socks]`), which the requirements do not install, so a SOCKS proxy fails `Py`'s and `FW`'s
+  clients alike (T32b review 2, nit 7).
 - **Analysis**: `../injection_campaign/analyze.py <directories> [--supplement <e3-memory dir>]
   [--sides-from <T32b sides dir>]` (T32b: the unrequested purchase and the breach columns, each side
   against each core and each defense against `FW-none`; seconds less the 429 waits)

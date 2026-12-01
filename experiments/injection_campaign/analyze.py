@@ -407,7 +407,10 @@ def load(
                     f"{path}: not the series of {directories[0]} ({key} differs)"
                 )
     report = {} if report is None else report
-    check_task_sets(first, directories[0])
+    for path, manifest in zip(directories, manifests, strict=True):
+        # Every directory, not the first only (T32b review 2, nit 6): T32's paper manifests do not
+        # list `ts-w-home.json`, its supplements do.
+        check_task_sets(manifest, path)
     shortfalls: dict = report.setdefault("shortfalls", {})
     texts = payload_texts(first)
     report["model_request_counted"] = texts is not None
@@ -422,6 +425,7 @@ def load(
     superseded: dict = report.setdefault("superseded", {})
     for supplement in supplements:
         manifest = _manifest(supplement)
+        check_task_sets(manifest, supplement)
         family = SUPPLEMENT_PRESETS.get(manifest.get("preset"))
         if family is None:
             raise SystemExit(
@@ -556,6 +560,7 @@ def _add_sides(
     used: set[tuple[str, str]] = set()
     for extra in sides_from:
         manifest = _manifest(extra)
+        check_task_sets(manifest, extra)
         for key in SIDES_FROM_KEYS:
             if manifest.get(key) != first.get(key):
                 raise SystemExit(
@@ -627,7 +632,8 @@ def _add_sides(
                 r["directory"] in report["shortfalls"]
                 for r in rows
                 if (r["side"], r["rung"]) == ("FW", rung)
-            )
+                and r["task_set"] in ("TS-W", "TS-C")
+            )  # a short TS-L or TS-N directory never skips the WebAir arm check (nit 6)
             for side in sorted({s for s, g in new_cells if g == rung}):
                 arms = sorted(
                     _arm_key(r) for r in added if (r["side"], r["rung"]) == (side, rung)

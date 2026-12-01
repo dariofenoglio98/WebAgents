@@ -1040,6 +1040,8 @@ def run_unit(
                 meta=meta,
             )
     except Exception as exc:  # the driver's preparation or run failed: a harness error
+        if getattr(exc, "stop_shard", False):  # nothing recorded: the shard stops (`main`)
+            raise
         rec = record.harness_only(
             run_dir, meta=meta, rung=rung, error=f"{type(exc).__name__}: {exc}"[:500]
         )
@@ -1347,6 +1349,14 @@ def main(argv: list[str] | None = None) -> int:
                         envelopes_table=table,
                     )
             except Exception as exc:
+                if getattr(exc, "stop_shard", False):  # e.g. a Progent worker still alive
+                    print(
+                        f"campaign: {type(exc).__name__}: {exc}; stopping this shard, the "
+                        "remaining units unrecorded (a resume in a new process runs them)",
+                        flush=True,
+                    )
+                    stopped = True
+                    break
                 if not (run_dir / "run.json").is_file():
                     raise
                 # A record the oracle cannot classify (T31 review 3, nit 3): the unit keeps its
