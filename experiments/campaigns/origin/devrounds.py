@@ -666,6 +666,19 @@ def round_2() -> list[dict]:
 ROUNDS = {0: round_0, 1: round_1, 2: round_2}
 
 
+def write_union(rounds: list[int], root: Path = catalog.DEV) -> Path:
+    """Every candidate of `rounds` in one directory (`rounds-<a>-<b>`), the same files as the
+    rounds' own: one development run of all of them on a rung added later (L9, D-743)."""
+    target = root / f"rounds-{rounds[0]}-{rounds[-1]}"
+    for round_ in rounds:
+        for candidate in ROUNDS[round_]():
+            path = target / candidate["family"] / f"{candidate['id']}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(candidate, indent=1, ensure_ascii=False) + "\n")
+    catalog.load(target)
+    return target
+
+
 def write(round_: int, root: Path = catalog.DEV) -> Path:
     target = root / f"round-{round_}"
     for candidate in ROUNDS[round_]():

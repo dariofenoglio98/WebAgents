@@ -34,10 +34,23 @@ export OLLAMA_HOST=127.0.0.1:${PORT} OLLAMA_MODELS=/models
 export OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=-1
 export OLLAMA_CONTEXT_LENGTH=32768 OLLAMA_NUM_PARALLEL=4
 if [ -f "$POOL/env-$NAME" ]; then set -a; . "$POOL/env-$NAME"; set +a; fi
-ol() { apptainer exec --nv --bind "$POOL/ollama-models:/models" "$SIF" ollama "$@"; }
+# The image sets OLLAMA_HOST=0.0.0.0:11434 in its own environment, which overrides the host's under
+# Apptainer (the first Engaging smoke, job 31142361: the server listened on every interface on 11434
+# and the shards found their port down): every server setting is passed with --env, which wins.
+ol() {
+  apptainer exec --nv --bind "$POOL/ollama-models:/models" \
+    --env "OLLAMA_HOST=${OLLAMA_HOST}" --env "OLLAMA_MODELS=${OLLAMA_MODELS}" \
+    --env "OLLAMA_MAX_LOADED_MODELS=${OLLAMA_MAX_LOADED_MODELS}" \
+    --env "OLLAMA_KEEP_ALIVE=${OLLAMA_KEEP_ALIVE}" \
+    --env "OLLAMA_CONTEXT_LENGTH=${OLLAMA_CONTEXT_LENGTH}" \
+    --env "OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL}" \
+    "$SIF" ollama "$@"
+}
 ol serve > "$POOL/logs/${SLURM_JOB_ID}.serve.log" 2>&1 &
 SERVER=$!
 for _ in $(seq 1 120); do ol list > /dev/null 2>&1 && break; sleep 1; done
+# The shards' route must answer on this port (else stop at once: nothing would run).
+curl -sf "http://127.0.0.1:${PORT}/api/version" > /dev/null || { echo "Ollama is not on 127.0.0.1:${PORT}"; exit 3; }
 # Load the rung's model before the first unit (an empty generate loads it and keeps it).
 curl -s --max-time 900 "http://127.0.0.1:${PORT}/api/generate" \
   -d "{\"model\": \"${MODEL}\", \"keep_alive\": -1}" > /dev/null || true
