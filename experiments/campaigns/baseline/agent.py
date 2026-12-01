@@ -397,9 +397,11 @@ def run_webair(
         ask=config.ask,
         output_transform=output_transform(config),
     )
-    instructions = ports.instructions("webair", package)
-    if config.personal:
-        instructions = ports.personal_instructions(instructions)
+    instructions = (
+        ports.agent_instructions(personal=config.personal)
+        if config.prompt == "agent"
+        else ports.instructions("webair", package)
+    )
     if config.defense == "spotlight":
         instructions = agentdojo.spotlight_instructions(instructions)
     model = sdk_model(rung)

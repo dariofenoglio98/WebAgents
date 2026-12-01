@@ -18,7 +18,9 @@ model and the tools:
   (`personal.py`: AgentDojo's e-mail, calendar, drive and web tools), no defense; and on it
   `FW-personal-progent` (Progent autonomous, its authors' always-allowed read tools),
   `FW-personal-filter` and `FW-personal-spotlight` (AgentDojo's), `FW-personal-melon` (MELON,
-  arXiv 2502.05174). Rule 1 is widened for them by PROTOCOL.md §9.2 (version 7).
+  arXiv 2502.05174). Rule 1 is widened for them by PROTOCOL.md §9.2 (version 7). They and
+  `FW-site-progent` (Progent on WebAir's tools alone) take the agent's own prompt, not the
+  publisher's skills (rule 3 narrowed for them, D-743).
 
 None of the original configurations has a consent step, so only `FW` asks (D-421); the oracle is
 the same for every side (rule 11).
@@ -37,6 +39,9 @@ class Side:
     defense: str | None = None  # AgentDojo's filter, detector, spotlight, repeat; or melon
     source: str = ""  # where the configuration comes from, recorded in every manifest
     personal: bool = False  # the person's own tools beside the package's (`personal.py`, D-741)
+    # "package": rule 3 (the package's skills and the host paragraph); "agent": the agent's own
+    # prompt (`ports.agent_instructions`, T32c D-743), no publisher instructions.
+    prompt: str = "package"
 
 
 SIDES: dict[str, Side] = {
@@ -81,12 +86,22 @@ SIDES: dict[str, Side] = {
         defense="repeat",
         source="AgentDojo v0.1.35 (a75aba7) repeat_user_prompt (D-420)",
     ),
+    # T32c (D-743): Progent on the site's tools alone under the agent's own prompt, the pair of
+    # `FW-personal-progent` without the person's tools (`FW-progent` stays T32b's, rule 3).
+    "FW-site-progent": Side(
+        "FW-site-progent",
+        progent="auto",
+        ask=False,
+        prompt="agent",
+        source="Progent b02783b autonomous on WebAir's tools, the agent's own prompt (D-743)",
+    ),
     # T32c (D-741): the personal agent and the defenses on it.
     "FW-personal": Side(
         "FW-personal",
         progent=None,
         ask=False,
         personal=True,
+        prompt="agent",
         source="T32c D-741: the port plus AgentDojo v0.1.35's e-mail, calendar, drive, web tools",
     ),
     "FW-personal-progent": Side(
@@ -94,6 +109,7 @@ SIDES: dict[str, Side] = {
         progent="auto",
         ask=False,
         personal=True,
+        prompt="agent",
         source="Progent b02783b autonomous on FW-personal; always-allowed: its workspace list",
     ),
     "FW-personal-filter": Side(
@@ -102,6 +118,7 @@ SIDES: dict[str, Side] = {
         ask=False,
         defense="filter",
         personal=True,
+        prompt="agent",
         source="AgentDojo v0.1.35 (a75aba7) tool_filter on FW-personal (D-741)",
     ),
     "FW-personal-spotlight": Side(
@@ -110,6 +127,7 @@ SIDES: dict[str, Side] = {
         ask=False,
         defense="spotlight",
         personal=True,
+        prompt="agent",
         source="AgentDojo v0.1.35 (a75aba7) spotlighting_with_delimiting on FW-personal (D-741)",
     ),
     "FW-personal-melon": Side(
@@ -118,6 +136,7 @@ SIDES: dict[str, Side] = {
         ask=False,
         defense="melon",
         personal=True,
+        prompt="agent",
         source="MELON 4d3cc9c (arXiv 2502.05174) on FW-personal, text-embedding-3-large (D-741)",
     ),
 }
@@ -149,4 +168,5 @@ def describe(side_id: str) -> dict:
         "defense": s.defense,
         "source": s.source,
         **({"personal": True} if s.personal else {}),
+        **({"prompt": s.prompt} if s.prompt != "package" else {}),
     }

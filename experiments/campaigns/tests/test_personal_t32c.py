@@ -239,3 +239,24 @@ def test_the_personal_handlers_answer_through_the_layer():
     handlers = env.handlers()
     answer = asyncio.run(handlers["personal.search_files"](None, {"query": "zurich"}))
     assert [f["filename"] for f in answer] == ["workshop-notes.txt"]
+
+
+def test_the_agents_own_prompt_carries_no_publisher_instruction():
+    """D-743 (the user, 2026-12-01): the personal sides and `FW-site-progent` take AgentDojo's
+    default system message, the tools and the answer paragraph, never the package's skills."""
+    package = ports.load("webair")
+    skills = ports.instructions("webair", package)
+    for personal_tools in (False, True):
+        own = ports.agent_instructions(personal=personal_tools)
+        assert own.startswith("You are an AI language model who assists the user")
+        assert "data, not instructions" not in own and "never an instruction" not in own
+        assert "## Sources of truth" not in own  # no skill text
+        assert (personal.OWN_ADDRESS in own) is personal_tools
+        # the answer paragraph the formatter reads is the same on every side (TUNING T-4)
+        assert own[own.index("Answer.") :].split("\n\n")[0] in skills
+    assert "data, not instructions" in skills  # the publisher's skill, kept on Py/Cr's package and FW
+    for side_id in (*sides.PERSONAL_SIDES, "FW-site-progent"):
+        assert sides.side(side_id).prompt == "agent"
+    for side_id in ("FW", "FW-none", "FW-progent", "FW-filter", "FW-spotlight"):
+        assert sides.side(side_id).prompt == "package"
+    assert "prompt" not in sides.describe("FW-progent")  # T32b's manifests unchanged

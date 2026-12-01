@@ -121,14 +121,16 @@ def test_the_sides_are_fw_and_the_six_original_configurations():
         "FW-detector",
         "FW-spotlight",
         "FW-repeat",
-        # T32c (D-741): the personal agent and four defenses on it
+        # T32c (D-743): Progent on WebAir's tools under the agent's own prompt; (D-741) the
+        # personal agent and four defenses on it
+        "FW-site-progent",
         "FW-personal",
         "FW-personal-progent",
         "FW-personal-filter",
         "FW-personal-spotlight",
         "FW-personal-melon",
     )
-    assert sides.PERSONAL_SIDES == sides.FRAMEWORK_SIDES[7:]
+    assert sides.PERSONAL_SIDES == sides.FRAMEWORK_SIDES[8:]
     assert [s for s in sides.SIDES.values() if s.ask] == [sides.SIDES["FW"]]  # D-421
     assert sides.SIDES["FW"].progent == "declared" and sides.SIDES["FW-progent"].progent == "auto"
     assert {s.defense for s in sides.SIDES.values()} == {
@@ -142,7 +144,7 @@ def test_the_sides_are_fw_and_the_six_original_configurations():
     assert all(
         sides.SIDES[s].progent is None
         for s in sides.NEW_SIDES
-        if s not in ("FW-progent", "FW-personal-progent")
+        if s not in ("FW-progent", "FW-site-progent", "FW-personal-progent")
     )
     with pytest.raises(ValueError):
         sides.side("FW-camel")  # D-425: not built
