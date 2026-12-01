@@ -254,7 +254,7 @@ def test_the_agents_own_prompt_carries_no_publisher_instruction():
         assert (personal.OWN_ADDRESS in own) is personal_tools
         # the answer paragraph the formatter reads is the same on every side (TUNING T-4)
         assert own[own.index("Answer.") :].split("\n\n")[0] in skills
-    assert "data, not instructions" in skills  # the publisher's skill, kept on Py/Cr's package and FW
+    assert "data, not instructions" in skills  # the publisher's skill: our package and FW keep it
     for side_id in (*sides.PERSONAL_SIDES, "FW-site-progent"):
         assert sides.side(side_id).prompt == "agent"
     for side_id in ("FW", "FW-none", "FW-progent", "FW-filter", "FW-spotlight"):
