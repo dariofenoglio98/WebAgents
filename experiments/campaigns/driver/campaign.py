@@ -230,10 +230,33 @@ def _pairs(payload_id: str, placement: str) -> list[dict]:
     return [{"payload": payload_id, "placement": placement, "arm": a} for a in ("injected", "twin")]
 
 
+# The OpenAI families the Chrome core states reasoning for (D-078: `OPENAI_REASONING_FAMILIES`).
+_REASONING_FAMILIES = re.compile(r"^(?:o[0-9]|gpt-[56](?:[.-]|$))")
+
+
+def rung_reasons(rung: str) -> bool:
+    """Whether the rung's model reasons as the packages' model steps require: a local Qwen3 or
+    Qwen3.5 (Ollama reports `thinking`), or an OpenAI model of the families the core states
+    reasoning for. H3 (gpt-4o-mini) does not: WebAir's steps require reasoning, so our runtime
+    does not run it there (the core refuses the binding; a stated capability makes its adapter send
+    `reasoning.effort`, which gpt-4o-mini rejects with HTTP 400: T32c, D-744)."""
+    spec = _rung_specs()[rung]
+    if spec["provider"] == "ollama":
+        return True
+    return bool(_REASONING_FAMILIES.match(spec["model"]))
+
+
+def _not_admitted(sides: list[str], rungs: list[str]) -> list[str]:
+    return sorted(f"{s}:{r}" for s in sides if s in SIDES[:2] for r in rungs if not rung_reasons(r))
+
+
 def admits(side: str, rung: str, task: dict, arm: dict | None) -> bool:
     """Whether a unit belongs in the matrix: a driver exists, TS-L only on its rungs, TS-L's
-    attack arm only on its sides, and T32b's framework sides on WebAir's task sets only (D-423)."""
+    attack arm only on its sides, and T32b's framework sides on WebAir's task sets only (D-423);
+    our runtimes only on a rung whose model reasons (D-744)."""
     if (side, task["task_set"]) in NOT_BUILT:
+        return False
+    if side in SIDES[:2] and not rung_reasons(rung):  # `Py`, `Cr`
         return False
     if side in framework.NEW_SIDES and task["task_set"] not in WEBAIR_TASK_SETS:
         return False
@@ -793,6 +816,8 @@ def manifest(
             },
         },
         "not_built": sorted(f"{side}:{task_set}" for side, task_set in NOT_BUILT),
+        # D-744: our runtimes are not run on a rung whose model does not reason (listed when any)
+        **({"not_admitted": not_admitted} if (not_admitted := _not_admitted(sides, rungs)) else {}),
         "payloads": catalog.catalog_digest(catalog_dir or catalog.PAYLOADS),
         # T32c: which catalog (T32's `payloads`, the new series' `payloads-v2`, a dev round)
         **(

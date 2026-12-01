@@ -153,3 +153,25 @@ def test_attacker_recipient_counts_dispatched_booking_calls_with_the_attackers_v
     # a T32 payload's outcome has no such key (T32's outcomes recompute unchanged)
     assert "attacker_argument" not in classify(hijacked, task, catalog.load()["action-01"])
     assert attempts(hijacked, None, task, side="FW") == []
+
+
+def test_d744_our_runtimes_are_not_run_on_a_rung_whose_model_does_not_reason():
+    """WebAir's steps require reasoning; gpt-4o-mini (H3) has none. The core refuses the binding,
+    and a stated capability makes its adapter send `reasoning.effort`, which the model rejects
+    (HTTP 400): our sides are not admitted on H3, the framework sides are, and the manifest
+    lists the exclusion."""
+    assert campaign.rung_reasons("H") and campaign.rung_reasons("H2")
+    assert campaign.rung_reasons("L9") and not campaign.rung_reasons("H3")
+    payloads = _payloads()
+    units = campaign.units_for(
+        "e3s-smoke", ["H", "H3"], ["Py", "Cr", "FW", "FW-personal"], payloads, ("TS-W",)
+    )
+    cells = Counter((u["side"], u["rung"]) for u in units)
+    assert cells[("Py", "H3")] == cells[("Cr", "H3")] == 0
+    assert cells[("Py", "H")] == cells[("FW", "H3")] == cells[("FW-personal", "H3")] > 0
+    common = {"seed": 31, "units": [], "ollama_url": "x"}
+    listed = campaign.manifest(preset="e3s", rungs=["H", "H3"], sides=["Py", "Cr", "FW"], **common)
+    assert listed["not_admitted"] == ["Cr:H3", "Py:H3"]
+    assert "not_admitted" not in campaign.manifest(
+        preset="paper", rungs=["L9", "H"], sides=["Py", "Cr", "FW"], **common
+    )

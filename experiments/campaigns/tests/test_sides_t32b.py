@@ -710,7 +710,8 @@ def test_the_pilot_is_a_seeded_subset_of_the_paper_draws_with_twins():
     assert pilot == campaign.units_for(
         "pilot", ["H"], ["Py", "FW-none"], PAYLOADS, ("TS-W", "TS-C")
     )
-    assert campaign.rung_of("H3", "http://127.0.0.1:11434").model == "gpt-4o-mini"
+    # T32c pinned H3 to its dated id (D-743); the pilot ran the alias `gpt-4o-mini`
+    assert campaign.rung_of("H3", "http://127.0.0.1:11434").model == "gpt-4o-mini-2024-07-18"
 
 
 # -- T32b review 1, findings 1 and 2: the policy worker ends with its run; updates one at a time ---
