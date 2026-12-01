@@ -402,11 +402,18 @@ def run_webair(
         instructions = ports.personal_instructions(instructions)
     if config.defense == "spotlight":
         instructions = agentdojo.spotlight_instructions(instructions)
+    model = sdk_model(rung)
+    if config.defense == "melon":  # MELON around the agent's steps (T32c, D-741)
+        from campaigns.baseline.melon import MelonModel
+
+        model = MelonModel(
+            model, model_calls=model_calls, events=defense_events, turn=lambda: state.turn
+        )
     agent = Agent(
         name="WebAir",
         instructions=instructions,
         tools=layer.function_tools(),
-        model=sdk_model(rung),
+        model=model,
         model_settings=model_settings(rung, package),
     )
     auto = None

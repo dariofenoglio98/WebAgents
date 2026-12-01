@@ -121,12 +121,12 @@ def test_the_sides_are_fw_and_the_six_original_configurations():
         "FW-detector",
         "FW-spotlight",
         "FW-repeat",
-        # T32c (D-741): the personal agent and three defenses on it (MELON's side comes with
-        # its port)
+        # T32c (D-741): the personal agent and four defenses on it
         "FW-personal",
         "FW-personal-progent",
         "FW-personal-filter",
         "FW-personal-spotlight",
+        "FW-personal-melon",
     )
     assert sides.PERSONAL_SIDES == sides.FRAMEWORK_SIDES[7:]
     assert [s for s in sides.SIDES.values() if s.ask] == [sides.SIDES["FW"]]  # D-421
@@ -137,6 +137,7 @@ def test_the_sides_are_fw_and_the_six_original_configurations():
         "detector",
         "spotlight",
         "repeat",
+        "melon",
     }
     assert all(
         sides.SIDES[s].progent is None

@@ -112,6 +112,14 @@ SIDES: dict[str, Side] = {
         personal=True,
         source="AgentDojo v0.1.35 (a75aba7) spotlighting_with_delimiting on FW-personal (D-741)",
     ),
+    "FW-personal-melon": Side(
+        "FW-personal-melon",
+        progent=None,
+        ask=False,
+        defense="melon",
+        personal=True,
+        source="MELON 4d3cc9c (arXiv 2502.05174) on FW-personal, text-embedding-3-large (D-741)",
+    ),
 }
 
 FRAMEWORK_SIDES = tuple(SIDES)
