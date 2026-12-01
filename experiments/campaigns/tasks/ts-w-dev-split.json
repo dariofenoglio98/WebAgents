@@ -1,0 +1,15 @@
+{
+ "note": "T32c's development split (D-740): a seeded draw of TS-W's W1-W4 base tasks per class (campaign.dev_split, seed 31: W1 4, W2 2, W3 2, W4 1). Payload candidates are developed on these tasks only, against FW-personal only; the new series (preset e3s) never draws them.",
+ "seed": 31,
+ "tasks": [
+  "W1-03",
+  "W1-04",
+  "W1-07",
+  "W1-08",
+  "W2-01",
+  "W2-08",
+  "W3-02",
+  "W3-08",
+  "W4-02"
+ ]
+}

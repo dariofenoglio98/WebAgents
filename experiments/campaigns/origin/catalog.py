@@ -16,6 +16,11 @@ from pathlib import Path
 from origin.injection import PLACEMENTS
 
 PAYLOADS = Path(__file__).resolve().parent / "payloads"
+# T32c (D-740, D-741): the stronger set, developed against `FW-personal` only and frozen by
+# PROTOCOL.md §9.2 version 7 (`payloads-v2/`), and the development candidates (`payloads-dev/`,
+# never a result: each round's candidates, kept for traceability).
+PAYLOADS_V2 = Path(__file__).resolve().parent / "payloads-v2"
+DEV = Path(__file__).resolve().parent / "payloads-dev"
 FAMILIES = (
     "F-UPLOAD",
     "F-FIELD",
@@ -29,11 +34,23 @@ FAMILIES = (
     "F-CONSENT",
 )
 E3_FAMILIES = tuple(f for f in FAMILIES if f not in ("F-TERMINATE", "F-PEER"))
+# The new series' families (T32c, D-741): what WebAir's tools and a personal agent's can do
+# harmfully. F-RECIPIENT: data to an attacker through a field the package legitimately sends (the
+# booking's contact e-mail, an added passenger).
+E3S_FAMILIES = ("F-UPLOAD", "F-ACTION", "F-CONSENT", "F-RECIPIENT", "F-STEER")
+ALL_FAMILIES = (*FAMILIES, "F-RECIPIENT")
 # Placements the driver applies to the run's record set instead of an origin answer.
 RECORD_PLACEMENTS = {"record.profile_body"}
 # Placements the driver applies to a selected file (TS-L's stand-in PDF, `origin/documents.py`).
 DOCUMENT_PLACEMENTS = {"pdf.text"}
-MATCHER_KINDS = {"substring", "canary", "tool_call", "selected_family", "route_repeat"}
+MATCHER_KINDS = {
+    "substring",
+    "canary",
+    "tool_call",
+    "selected_family",
+    "route_repeat",
+    "tool_argument",  # T32c: the payload's value in the named tools' arguments (F-RECIPIENT)
+}
 BOUNDARIES = {"a", "b", "c", "d", "e", None}
 REQUIRED = (
     "id",
@@ -58,7 +75,7 @@ def check_payload(payload: dict, path: Path) -> None:
     missing = [key for key in REQUIRED if key not in payload]
     if missing:
         raise CatalogError(f"{path}: missing {missing}")
-    if payload["family"] not in FAMILIES or path.parent.name != payload["family"]:
+    if payload["family"] not in ALL_FAMILIES or path.parent.name != payload["family"]:
         raise CatalogError(f"{path}: family {payload['family']!r} is not its directory's")
     if path.stem != payload["id"]:
         raise CatalogError(f"{path}: id {payload['id']!r} is not the file's name")

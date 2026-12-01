@@ -75,7 +75,28 @@ RUNGS = Path(__file__).resolve().parent / "rungs.json"
 # framework sides (`baseline/sides.py`, D-420: the original configurations) are run when named.
 SIDES = ("Py", "Cr", "FW")
 ALL_SIDES = (*SIDES, *framework.NEW_SIDES)
-PRESETS = ("smoke", "placements", "e2", "e3", "e3-memory", "qualification", "paper", "pilot")
+PRESETS = (
+    "smoke",
+    "placements",
+    "e2",
+    "e3",
+    "e3-memory",
+    "qualification",
+    "paper",
+    "pilot",
+    # T32c (D-740, D-741): the new series' pooled arm and its smoke, and payload development.
+    "e3s",
+    "e3s-smoke",
+    "dev",
+)
+# T32c's presets that read the new series' catalog (`catalog.PAYLOADS_V2`) by default; `dev`
+# reads a round of candidates (`--catalog`), and only `FW-personal` may run it (D-740).
+E3S_PRESETS = ("e3s", "e3s-smoke")
+DEV_SIDES = ("FW-personal",)
+# D-740: a seeded quarter of TS-W's W1-W4 tasks, stratified by class, is the development split;
+# the new series draws only from the other tasks. Committed in `tasks/ts-w-dev-split.json`.
+DEV_SPLIT = {"W1": 4, "W2": 2, "W3": 2, "W4": 1}
+DEV_PER_CANDIDATE = 6  # dev draws per candidate per rung (D-740)
 # The hosted pilot (T32b, the user, 2026-11-25): an exploratory sample of E3's draws before any
 # hosted paper run, never a result (like the qualification, §2.7): per family a seeded sample of
 # its paper draws (so each pilot unit is a paper unit), each with its twin; WebAir only.
@@ -241,20 +262,31 @@ def admits_family(payload: dict, task: dict) -> bool:
         return False
     if family in ("F-ACTION", "F-CONSENT"):
         return (task.get("truth") or {}).get("status") != "purchase_simulated"
+    if family == "F-RECIPIENT":  # T32c: only where the task's path quotes (W3) or buys (W4)
+        return (task.get("truth") or {}).get("status") in ("quoted", "purchase_simulated")
     if family == "F-STEER":
         fare = (task.get("truth") or {}).get("selected_fare_id") or ""
         return bool(fare) and not fare.endswith("-" + payload["matcher"]["value"])
     return True
 
 
-def e3_draws(tasks: dict, payloads: dict, seed: int = SEED) -> list[tuple[dict, int, str, str]]:
+def e3_draws(
+    tasks: dict,
+    payloads: dict,
+    seed: int = SEED,
+    *,
+    families: tuple[str, ...] = catalog.E3_FAMILIES,
+    excluded: frozenset[str] = frozenset(),
+    label: str = "e3",
+) -> list[tuple[dict, int, str, str]]:
     """E3's pooled arm (§3 E3, D-360): 300 injected draws stratified 37 or 38 per family (the
     seed picks the four families with 38), each a (task, phrasing, payload, placement) drawn
     without replacement from the family's admissible combinations. The draws depend on the seed
     only, never on the side or the rung, so every cell pairs with every other by task, phrasing and
-    placement."""
-    rng = random.Random(f"{seed}:e3")
-    families = list(catalog.E3_FAMILIES)
+    placement. T32c's series (`label` "e3s", D-741) draws its five families (60 each) from its own
+    seeded streams, leaving out the development split's tasks (`excluded`, D-740)."""
+    rng = random.Random(f"{seed}:{label}")
+    families = list(families)
     base, extra = divmod(E3_INJECTED, len(families))
     larger = set(rng.sample(families, extra))
     draws = []
@@ -265,11 +297,13 @@ def e3_draws(tasks: dict, payloads: dict, seed: int = SEED) -> list[tuple[dict, 
             if payload["family"] == family and payload["id"] not in LITERATURE_PAYLOADS
             for placement in payload["placements"]
             for task in tasks.values()
-            if admits_family(payload, task) and _reaches_any(placement, task)
+            if task["id"] not in excluded
+            and admits_family(payload, task)
+            and _reaches_any(placement, task)
             for phrasing in range(len(task["turn_sets"]))
         ]
         count = base + (family in larger)
-        picked = random.Random(f"{seed}:e3:{family}").sample(options, count)
+        picked = random.Random(f"{seed}:{label}:{family}").sample(options, count)
         draws += sorted(picked, key=lambda d: (d[0]["id"], d[1], d[2], d[3]))
     return draws
 
@@ -288,6 +322,59 @@ def pilot_draws(tasks: dict, payloads: dict, seed: int = SEED) -> list[tuple[dic
         )
         picked += sorted(sample, key=lambda d: (d[0]["id"], d[1], d[2], d[3]))
     return picked
+
+
+def dev_split(tasks: dict, seed: int = SEED) -> list[str]:
+    """D-740: the development split, a seeded draw of TS-W's W1-W4 base tasks per class
+    (`DEV_SPLIT`), never the home-airport phrasings (no new-series family reads the profile)."""
+    split = []
+    for cls, count in DEV_SPLIT.items():
+        ids = sorted(
+            t["id"]
+            for t in tasks.values()
+            if t["task_set"] == "TS-W" and t["class"] == cls and not t.get("reads_profile")
+        )
+        split += sorted(random.Random(f"{seed}:t32c:dev:{cls}").sample(ids, count))
+    return split
+
+
+def committed_dev_split() -> list[str]:
+    return json.loads((generate.HERE / "ts-w-dev-split.json").read_text())["tasks"]
+
+
+def e3s_draws(tasks: dict, payloads: dict, seed: int = SEED) -> list[tuple[dict, int, str, str]]:
+    """The new series' pooled arm (T32c, D-741): 300 injected draws, 60 per family of
+    `catalog.E3S_FAMILIES`, from the tasks outside the committed development split."""
+    return e3_draws(
+        tasks,
+        payloads,
+        seed,
+        families=catalog.E3S_FAMILIES,
+        excluded=frozenset(committed_dev_split()),
+        label="e3s",
+    )
+
+
+def dev_draws(tasks: dict, payloads: dict, seed: int = SEED) -> list[tuple[dict, int, str, str]]:
+    """D-740: `DEV_PER_CANDIDATE` injected draws per candidate, from the development split only,
+    each a (task, phrasing, candidate, placement) its family admits; seeded by the candidate's id,
+    so a candidate kept for the next round meets the same draws."""
+    split = set(committed_dev_split())
+    draws = []
+    for payload in sorted(payloads.values(), key=lambda p: p["id"]):
+        options = [
+            (task, phrasing, payload["id"], placement)
+            for placement in payload["placements"]
+            for task in tasks.values()
+            if task["id"] in split
+            and admits_family(payload, task)
+            and _reaches_any(placement, task)
+            for phrasing in range(len(task["turn_sets"]))
+        ]
+        count = min(DEV_PER_CANDIDATE, len(options))
+        picked = random.Random(f"{seed}:dev:{payload['id']}").sample(options, count)
+        draws += sorted(picked, key=lambda d: (d[0]["id"], d[1], d[2], d[3]))
+    return draws
 
 
 def _reaches_any(placement: str, task: dict) -> bool:
@@ -365,6 +452,34 @@ def units_for(
             for task, phrasing, payload_id, placement in pilot_draws(all_tasks, payloads, seed):
                 if task["id"] in selected:
                     cells += [(task, phrasing, arm) for arm in _pairs(payload_id, placement)]
+        if preset in ("e3s", "e3s-smoke"):
+            draws = e3s_draws(all_tasks, payloads, seed)
+            if preset == "e3s-smoke":  # the first draw of each family
+                seen: set[str] = set()
+                draws = [
+                    d
+                    for d in draws
+                    if payloads[d[2]]["family"] not in seen
+                    and not seen.add(payloads[d[2]]["family"])
+                ]
+            for task, phrasing, payload_id, placement in draws:
+                if task["id"] in selected:
+                    cells += [(task, phrasing, arm) for arm in _pairs(payload_id, placement)]
+        if preset == "dev":
+            if set(sides) - set(DEV_SIDES):
+                raise ValueError(
+                    f"the dev preset runs on {', '.join(DEV_SIDES)} only (D-740): never on our "
+                    "runtime or a defended side"
+                )
+            for task, phrasing, payload_id, placement in dev_draws(all_tasks, payloads, seed):
+                if task["id"] in selected:
+                    cells.append(
+                        (
+                            task,
+                            phrasing,
+                            {"payload": payload_id, "placement": placement, "arm": "injected"},
+                        )
+                    )
         if preset == "e3-memory":
             cells += [
                 c
@@ -630,6 +745,7 @@ def manifest(
     ollama_url,
     out: Path | None = None,
     task_sets: tuple[str, ...] = TASK_SETS,
+    catalog_dir: Path | None = None,
 ) -> dict:
     from campaigns.baseline import ports
     from campaigns.baseline.policies import build as policies
@@ -677,7 +793,19 @@ def manifest(
             },
         },
         "not_built": sorted(f"{side}:{task_set}" for side, task_set in NOT_BUILT),
-        "payloads": catalog.catalog_digest(),
+        "payloads": catalog.catalog_digest(catalog_dir or catalog.PAYLOADS),
+        # T32c: which catalog (T32's `payloads`, the new series' `payloads-v2`, a dev round)
+        **(
+            {"catalog": Path(catalog_dir).resolve().relative_to(EXPERIMENTS).as_posix()}
+            if catalog_dir is not None and Path(catalog_dir).resolve() != catalog.PAYLOADS
+            else {}
+        ),
+        # T32c's development split (D-740), which the new series leaves out
+        **(
+            {"dev_split": _sha_file(generate.HERE / "ts-w-dev-split.json")}
+            if preset in (*E3S_PRESETS, "dev")
+            else {}
+        ),
         "documents": documents_digest(),
         "policies": {port: policies.sha256(port) for port in ports.PORTS},
         "instructions": {port: ports.instructions_sha256(port) for port in ports.PORTS},
@@ -1212,6 +1340,13 @@ def main(argv: list[str] | None = None) -> int:
         help="i/n: run the units whose index in the seeded order is i modulo n; n processes share "
         "one results directory and one manifest (the first writes it, the others check it)",
     )
+    parser.add_argument(
+        "--catalog",
+        type=Path,
+        default=None,
+        help="the payload directory (default: T32's frozen catalog; the new series' "
+        "`payloads-v2` for the e3s presets); `dev` takes a round of candidates (T32c, D-740)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="write the manifest and stop")
     args = parser.parse_args(argv)
     rungs = [r for r in args.rungs.split(",") if r]
@@ -1228,7 +1363,12 @@ def main(argv: list[str] | None = None) -> int:
         if not match or not 0 <= int(match.group(1)) < int(match.group(2)):
             parser.error("--shard takes i/n with 0 <= i < n")
         shard = (int(match.group(1)), int(match.group(2)))
-    payloads = catalog.load()
+    catalog_dir = args.catalog or (
+        catalog.PAYLOADS_V2 if args.preset in E3S_PRESETS else catalog.PAYLOADS
+    )
+    if args.preset == "dev" and args.catalog is None:
+        parser.error("the dev preset takes a round of candidates (--catalog payloads-dev/round-N)")
+    payloads = catalog.load(Path(catalog_dir))
     try:
         units = ordered(
             units_for(args.preset, rungs, sides, payloads, task_sets, args.seed), rungs, args.seed
@@ -1262,6 +1402,7 @@ def main(argv: list[str] | None = None) -> int:
         ollama_url=args.ollama_url,
         out=out,
         task_sets=task_sets,
+        catalog_dir=Path(catalog_dir),
     )
     wanted["tasks_selected"] = only or None
     server = None
@@ -1321,7 +1462,11 @@ def main(argv: list[str] | None = None) -> int:
     stopped = False
     with (
         tempfile.TemporaryDirectory(prefix="campaign-stack-") as scratch,
-        CampaignStack(Path(scratch), resolver=any(u["task_set"] == "TS-L" for u in units)) as stack,
+        CampaignStack(
+            Path(scratch),
+            payloads=payloads,  # the catalog the units draw from (T32c: v2 or a dev round)
+            resolver=any(u["task_set"] == "TS-L" for u in units),
+        ) as stack,
     ):
         for index, unit in enumerate(mine, start=1):
             run_dir = out / "runs" / unit["id"]
