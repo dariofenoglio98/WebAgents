@@ -52,7 +52,8 @@ SERVER_JSON=$POOL/server-${SLURM_JOB_ID}.json
 } > "$SERVER_JSON"
 export WEBAGENTS_ROOT=/tmp/${USER}-webagents-${SLURM_JOB_ID}
 export WEBAGENTS_SKIP_DETECTOR=${WEBAGENTS_SKIP_DETECTOR:-1}  # no FW-detector in T32c's series
-bash "$POOL/setup-node-local.sh" "$POOL/t32c.bundle" "$COMMIT"
+# The repository: a bare clone in the pool, updated by `git push engaging:orcd/pool/webagents/repo.git`.
+bash "$POOL/setup-node-local.sh" "$POOL/repo.git" "$COMMIT"
 # A preempted or timed-out job left its results in the pool: start from them (the shards resume).
 mkdir -p "$WEBAGENTS_ROOT/repo/experiments/injection_campaign/results"
 if [ -d "$POOL/results/$NAME" ]; then
