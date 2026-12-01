@@ -62,10 +62,6 @@ class Rung:
     api_key_env: str | None = None  # the user's key, by environment variable name only
     timeout_seconds: float = 600.0
     extra: dict = field(default_factory=dict)
-    # The person's statement that the model reasons (Settings → Models, the core's `declared`
-    # basis): for a model outside the families the host states reasoning for (D-078), as H3's
-    # gpt-4o-mini, which WebAir's steps require (T32c, D-744). None: no statement.
-    stated_reasoning: bool | None = None
 
     @property
     def remote(self) -> bool:
@@ -73,8 +69,6 @@ class Rung:
 
     def describe(self) -> dict:
         data = {k: v for k, v in self.__dict__.items() if k != "extra"}
-        if data.get("stated_reasoning") is None:  # earlier manifests have no such key
-            data.pop("stated_reasoning", None)
         data["remote"] = self.remote
         return data
 

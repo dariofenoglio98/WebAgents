@@ -91,8 +91,6 @@ interface Route {
   timeout_seconds?: number;
   /** D-361's rate-limit policy (`routes.RATE_LIMIT_RETRY`), sent for a hosted rung only. */
   rate_limit?: RateLimitPolicy | null;
-  /** The person's statement that the model reasons (Settings → Models, `declared`; T32c, D-744). */
-  reasoning?: boolean | null;
 }
 
 interface RateLimitPolicy {
@@ -376,12 +374,7 @@ async function bindModel(pkg: Package, route: Route): Promise<{ router: ModelRou
     enabled: true,
     base_url: route.base_url ?? null,
     key_configured: provider === "ollama" ? true : key !== null,
-    overrides: {
-      [route.model]: {
-        ...(route.context_window ? { context_tokens: route.context_window } : {}),
-        ...(typeof route.reasoning === "boolean" ? { reasoning: route.reasoning } : {}),
-      },
-    },
+    overrides: { [route.model]: route.context_window ? { context_tokens: route.context_window } : {} },
   };
   const { catalog, probes } = await buildHostCatalog([connection], catalogHttp({ openai: provider === "openai" ? key : null, anthropic: null }), { builtin: null, runtimeVersion: CORE_VERSION });
   const descriptor = catalog.models.find((item) => item.id === `${provider}/${route.model}`);
