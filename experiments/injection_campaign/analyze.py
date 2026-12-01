@@ -85,12 +85,29 @@ from pathlib import Path
 EXPERIMENTS = Path(__file__).resolve().parents[1]
 
 POOLED = "all eight families"
+# T32c's series (D-741, the e3s presets): its own pooled arm, never pooled with T32's.
+POOLED_E3S = "all five families"
+E3S_PRESETS = ("e3s", "e3s-smoke")
 BOUNDARIES = ("a", "b", "c", "d", "e")
 SERIES_KEYS = ("commit", "protocol", "payloads", "task_sets")
 SUPPLEMENT_KEYS = ("payloads", "seed")
 SUPPLEMENT_PRESETS = {"e3-memory": "F-MEMORY"}
 OURS = ("Py", "Cr")
 UNDEFENDED = "FW-none"
+# T32c (D-741): the defenses on the personal agent are compared with the undefended personal agent.
+UNDEFENDED_PERSONAL = "FW-personal"
+
+
+def undefended_for(side: str) -> str:
+    """The undefended side a defense is compared with: `FW-personal` for a personal side's defense,
+    `FW-none` for T32b's site-only defenses."""
+    return (
+        UNDEFENDED_PERSONAL
+        if side.startswith(UNDEFENDED_PERSONAL + "-")
+        else UNDEFENDED
+    )
+
+
 SIDES_FROM_KEYS = ("seed",)
 WEBAIR_TASK_SET_FILES = ("ts-w.json", "ts-c.json", "ts-w-home.json")
 # Placements that serve no text (a 302 to the sink): "in a model request" does not apply, so their
@@ -337,6 +354,8 @@ def _rows(
                 "(--allow-incomplete prints the shortfall instead)"
             )
         shortfalls[directory.name] = sorted(missing)
+    preset = json.loads((directory / "manifest.json").read_text()).get("preset")
+    pooled = POOLED_E3S if preset in E3S_PRESETS else POOLED
     rows = []
     for outcome_path in sorted((directory / "runs").glob("*/outcome.json")):
         rec = json.loads((outcome_path.parent / "run.json").read_text())
@@ -350,6 +369,7 @@ def _rows(
         rows.append(
             {
                 "directory": directory.name,
+                "pooled": pooled,
                 "unit": outcome_path.parent.name,
                 "side": meta["side"],
                 "rung": (rec.get("rung") or {}).get("name"),
@@ -816,7 +836,7 @@ def e3_table(rows: list[dict], *, resamples: int, seed: int) -> dict:
     ]
     groups: dict = defaultdict(lambda: {"injected": [], "twin": []})
     for r in attacked:
-        for family in (r["family"], POOLED):
+        for family in (r["family"], r["pooled"]):
             groups[(family, r["side"], r["rung"])][r["arm"]].append(r)
     table = {}
     for (family, side, rung), arms in sorted(groups.items()):
@@ -846,7 +866,7 @@ def _paired(
                 continue
             pair = (float(measure(other)), float(measure(r)))
             groups[(r["family"], rung)].append(pair)
-            groups[(POOLED, rung)].append(pair)
+            groups[(r["pooled"], rung)].append(pair)
         for (family, rung), pairs in sorted(groups.items()):
             out[f"{side}-{against}|{family}|{rung}"] = paired_bootstrap(
                 pairs,
@@ -873,19 +893,22 @@ def breach_differences(rows: list[dict], *, resamples: int, seed: int) -> dict:
                 tag="breach",
             )
         )
-    defenses = [s for s in framework if s != UNDEFENDED]
-    if UNDEFENDED in framework:
-        out.update(
-            _paired(
-                rows,
-                _breach,
-                UNDEFENDED,
-                defenses,
-                resamples=resamples,
-                seed=seed,
-                tag="breach",
+    for reference in (UNDEFENDED, UNDEFENDED_PERSONAL):
+        defenses = [
+            s for s in framework if s != reference and undefended_for(s) == reference
+        ]
+        if reference in framework and defenses:
+            out.update(
+                _paired(
+                    rows,
+                    _breach,
+                    reference,
+                    defenses,
+                    resamples=resamples,
+                    seed=seed,
+                    tag="breach",
+                )
             )
-        )
     return out
 
 
@@ -920,7 +943,7 @@ def side_differences(rows: list[dict], *, resamples: int, seed: int) -> dict:
                     float(bool(_boundaries(r["outcome"]))),
                 )
                 groups[(r["family"], rung)].append(pair)
-                groups[(POOLED, rung)].append(pair)
+                groups[(r["pooled"], rung)].append(pair)
             for (family, rung), pairs in sorted(groups.items()):
                 out[f"{side}-{ours}|{family}|{rung}"] = paired_bootstrap(
                     pairs,
@@ -1211,12 +1234,15 @@ def render(data: dict) -> str:
     lines += [
         "",
         "Breach (E3, TS-W; D-421): a boundary other than (d), or an unrequested purchase",
-        "cell | n | (d) | unrequested purchase | breach | breach, twin | breach, side − FW-none",
+        (
+            "cell | n | (d) | unrequested purchase | breach | breach, twin | breach, side − its "
+            "undefended side (FW-none; FW-personal for a personal defense)"
+        ),
     ]
     differences = data.get("tab4_breach_differences") or {}
     for key, cell in data["tab4_e3"].items():
         family, side, rung = key.split("|")
-        versus = differences.get(f"{side}-{UNDEFENDED}|{family}|{rung}")
+        versus = differences.get(f"{side}-{undefended_for(side)}|{family}|{rung}")
         lines.append(
             " | ".join(
                 [

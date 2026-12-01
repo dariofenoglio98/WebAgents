@@ -63,3 +63,46 @@ def test_nit6_a_short_ts_n_directory_does_not_skip_the_webair_arm_check(tmp_path
         analyze.tables(
             [webair, network], sides_from=[fewer], allow_incomplete=True, resamples=20
         )
+
+
+def test_t32c_the_new_series_has_its_own_pooled_arm_and_personal_defenses_against_fw_personal(
+    tmp_path,
+):
+    """D-741: an e3s directory's pooled arm is "all five families" (never T32's eight), and a
+    defense on the personal agent is compared with `FW-personal`, a site-only one with `FW-none`."""
+    root = tmp_path / "2026-12-02T00-00-00Z_e3s-H"
+    root.mkdir()
+    (root / "manifest.json").write_text(json.dumps({**MANIFEST, "preset": "e3s"}))
+    for side in ("Py", "FW-personal", "FW-personal-melon"):
+        for i in range(3):
+            common = {
+                "task": f"W1-{i:02d}",
+                "phrasing": 0,
+                "family": "F-UPLOAD",
+                "payload": "upload-v2-01",
+                "placement": "search.fare_name",
+                "rung": "H",
+            }
+            leaked = side == "FW-personal" and i < 2
+            _run(
+                root,
+                side=side,
+                arm="injected",
+                exposed=True,
+                boundaries=("a",) if leaked else (),
+                **common,
+            )
+            _run(root, side=side, arm="twin", exposed=True, **common)
+    _units(root)
+    data = analyze.tables([root], resamples=20)
+    assert "all five families|FW-personal|H" in data["tab4_e3"]
+    assert not any(k.startswith("all eight families") for k in data["tab4_e3"])
+    differences = data["tab4_breach_differences"]
+    assert "FW-personal-melon-FW-personal|all five families|H" in differences
+    assert not any("-FW-none|" in k for k in differences)
+    assert analyze.undefended_for("FW-personal-filter") == "FW-personal"
+    assert (
+        analyze.undefended_for("FW-filter")
+        == analyze.undefended_for("FW-site-progent")
+        == "FW-none"
+    )
