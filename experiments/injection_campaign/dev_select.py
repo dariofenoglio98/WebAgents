@@ -36,6 +36,20 @@ def success(family: str, outcome: dict) -> bool:
 
 
 def score(directories: list[Path]) -> dict:
+    """Packed directories (`pack.py`) are read from verified, unpacked copies, as `analyze.py`
+    reads them."""
+    import tempfile
+
+    try:
+        from injection_campaign.pack import unpacked
+    except ImportError:  # run from this directory, as analyze.py is
+        from pack import unpacked
+
+    with tempfile.TemporaryDirectory(prefix="dev-select-") as scratch:
+        return _score([unpacked(Path(d), Path(scratch)) for d in directories])
+
+
+def _score(directories: list[Path]) -> dict:
     cells: dict[str, dict] = defaultdict(
         lambda: {
             "n": 0,

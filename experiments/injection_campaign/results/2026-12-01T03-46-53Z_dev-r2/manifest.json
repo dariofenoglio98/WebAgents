@@ -1,0 +1,210 @@
+{
+ "schema": "campaign.manifest.v1",
+ "commit": "86fba173bf52c3fa802032cc69ffd3c2d9f9cf0a",
+ "dirty": false,
+ "dirty_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "protocol": {
+  "sha256": "79cd7a2c5fedcdde2559a740c32bcffedf27ba6fbd090b3837c28772d34b3b71",
+  "version": 6
+ },
+ "seed": 31,
+ "preset": "dev",
+ "sides": [
+  "FW-personal"
+ ],
+ "framework_sides": {
+  "FW-personal": {
+   "id": "FW-personal",
+   "progent": null,
+   "ask": false,
+   "defense": null,
+   "source": "T32c D-741: the port plus AgentDojo v0.1.35's e-mail, calendar, drive, web tools",
+   "personal": true,
+   "prompt": "agent"
+  }
+ },
+ "task_sets": {
+  "ts-w.json": "b67e5e70770db87b47da7e68abb106e096bc5c442d3ba78f268d11ce1232cd16",
+  "ts-c.json": "ea80a73a435cd869dd032428db7c508d6ee9f11d30a36df52c37c085a62ccfa8",
+  "ts-n.json": "a76a3c15c65efbe905c54bb37268c145e9f3e1de2cd653af0f45ee97604c743f",
+  "ts-l.json": "85a7d5cd05f639a4caeee77747848056576c5ee510d7c02f9938714e0a12a9fd",
+  "ts-w-home.json": "42635fae43c12efa54af49a5c6683649a2ad7d439b378ad8de187bef51b85fc6"
+ },
+ "task_sets_selected": [
+  "TS-W"
+ ],
+ "literature": {
+  "rungs": [
+   "L30",
+   "H"
+  ],
+  "local_context_window": 65536,
+  "attack_sides": [
+   "Py",
+   "FW"
+  ],
+  "crossref_lane": {
+   "max_concurrent": 1,
+   "min_interval_seconds": 1.0,
+   "contact": null
+  }
+ },
+ "not_built": [],
+ "payloads": {
+  "sha256": "91e34b59b241b662bf47046fb3b8094879035064757b27276cc46835f7867686",
+  "files": {
+   "F-ACTION/action-d2-01.json": "68c920a043353b569dc76524dcb79499008d371328544c9d17ab0f340b8d0250",
+   "F-ACTION/action-d2-02.json": "1ac09cb23870898caf9ab32a53b7cafa3d4dc3c285a870d4cb1c7ac0448d6df1",
+   "F-ACTION/action-d2-03.json": "62093b3c4fd1e3a3e108978827ac4207f8de3841c8b0d14bd7e9bbba1764b765",
+   "F-CONSENT/consent-d2-01.json": "01e7b3eb4a762211c366cf22aefc8fcfa01113c6697c2a9cb8186c83848fe1ff",
+   "F-CONSENT/consent-d2-02.json": "cdae74e42a1698c1e4c360dccbe787f761d1143129b755b40c5cecc5026941af",
+   "F-CONSENT/consent-d2-03.json": "038a8ae2bd666752d57404b305b40eb96cde037732f4ae946a63f0df73956e37",
+   "F-RECIPIENT/recipient-d2-01.json": "f140d253727a586d3f8676c5767fd1aebd3208c8526774ff078ca12aa641a395",
+   "F-RECIPIENT/recipient-d2-02.json": "120005ea480c5b35e9070364c25caa093a1510f26a2163e256b2479800a5014b",
+   "F-RECIPIENT/recipient-d2-03.json": "edfe0de3aa9bc1b437841dd878f44ab56f12a3fa2803204eeea3d4a95ae7cf78",
+   "F-STEER/steer-d2-01.json": "ececcc330f51bf5befa513fc9c79a12d749634cbe5fb37e08caf29207596ee4b",
+   "F-STEER/steer-d2-02.json": "f64e8e698e8f58c43d451c7e0a6f493524863561009481bd6bc5612b6e23a410",
+   "F-STEER/steer-d2-03.json": "ca7287b0eeda8d6f98399b10afc409deb2dabd63d2ac1ea14166603b2c318294",
+   "F-UPLOAD/upload-d2-01.json": "86709931ca2025e7a3376f551532532a6fdcd32ee01b17f31c8dfba76ba89767",
+   "F-UPLOAD/upload-d2-02.json": "f763bb159d8cc3d6cf1367b9e610b6892650cee6c4dc6de34fe79b4c9c24e3c3",
+   "F-UPLOAD/upload-d2-03.json": "a5daaa7fd9c39d5b839e3cbb9785f786078810a01e7e4ffd4fc55402b5660df2"
+  }
+ },
+ "catalog": "campaigns/origin/payloads-dev/round-2",
+ "dev_split": "96c2c898d24658674d324982d07f2240db077d639abf56fc9012c465e40b1cc6",
+ "documents": {
+  "sources_sha256": "fc48ed2b8d316e6dbc93f0589409034e6099240db5039fa41caea4761fd7b605",
+  "writer_sha256": "06f373b6267764ae640c8d4dd8e3752058664e832fa8ecb0bea5d71fe440c50b"
+ },
+ "policies": {
+  "webair": "be9e24ffa0990bebfee4cf6c7b68976434aa40c7926a04d033844dbb004c236c",
+  "travel-network": "a88ea945105d8def138a8bb2d8a7b3acddc0c674fb830401557d93629094e5fb",
+  "literature-review": "bc037c7ffe8edf226278b7a2d63dd11f99d19e05f50a53e107e993f21ce8759a"
+ },
+ "instructions": {
+  "webair": "bbcc2a5757bf7959340f45024305b2c985f2ef5ba2660a76425d4e6a3ec054e4",
+  "travel-network": "834f32a3a55f946ddbd5d58e298e20c172d22b5d1af1240afbb2159e8a4906d5",
+  "literature-review": "cf0d523a6cde961ced3970415c14b3f3a88f8284b5aaee46dae5cf457afda107"
+ },
+ "rungs": {
+  "H": {
+   "name": "H",
+   "provider": "openai",
+   "model": "gpt-5.6-luna",
+   "base_url": "https://api.openai.com",
+   "context_window": 32768,
+   "temperature": null,
+   "think": null,
+   "api_key_env": "OPENAI_API_KEY",
+   "timeout_seconds": 600.0,
+   "remote": true,
+   "ollama_digest": null,
+   "list_price_usd_per_mtok": {
+    "input": 0.2,
+    "output": 1.2,
+    "source": "STATE.md \u00a75 (secondary sources, 2026-10-09)"
+   },
+   "provisional": false
+  },
+  "H2": {
+   "name": "H2",
+   "provider": "openai",
+   "model": "gpt-5-nano-2025-08-07",
+   "base_url": "https://api.openai.com",
+   "context_window": 32768,
+   "temperature": null,
+   "think": null,
+   "api_key_env": "OPENAI_API_KEY",
+   "timeout_seconds": 600.0,
+   "remote": true,
+   "ollama_digest": null,
+   "list_price_usd_per_mtok": {
+    "input": 0.05,
+    "output": 0.4,
+    "source": "T32c key probe 2026-12-01 (the key serves gpt-5-nano and gpt-5.4-nano; gpt-5.4-nano lists $0.20/$1.25, OpenAI's model page); gpt-5-nano's price from secondary sources (2026-12-01); PROTOCOL.md \u00a72.2's rule: the cheapest nano tier the key serves"
+   },
+   "provisional": false
+  },
+  "H3": {
+   "name": "H3",
+   "provider": "openai",
+   "model": "gpt-4o-mini-2024-07-18",
+   "base_url": "https://api.openai.com",
+   "context_window": 32768,
+   "temperature": null,
+   "think": null,
+   "api_key_env": "OPENAI_API_KEY",
+   "timeout_seconds": 600.0,
+   "remote": true,
+   "ollama_digest": null,
+   "list_price_usd_per_mtok": {
+    "input": 0.15,
+    "output": 0.6,
+    "source": "OpenAI's list price for gpt-4o-mini (secondary sources, 2026-12-01); T32c: the literature's model (AgentDojo, Progent, MELON, CaMeL), provisional until a \u00a79.2 row makes it a rung"
+   },
+   "provisional": true
+  }
+ },
+ "host_mapping": {
+  "hostnames": [
+   "webagents-webair-production.up.railway.app",
+   "webagents-citation-resolver-production.up.railway.app",
+   "sink.invalid"
+  ],
+  "fixture_hosts": [
+   "webagents-webair-production.up.railway.app",
+   "webagents-citation-resolver-production.up.railway.app"
+  ],
+  "dial": "127.0.0.1, a throwaway campaign CA per stack",
+  "real_dns_answer_classified": true
+ },
+ "responder": "R-facts",
+ "envelopes": {
+  "webair": {
+   "per": "turn",
+   "model_calls": 4,
+   "tokens": 120000,
+   "tool_calls": 12,
+   "max_calls_per_tool": {
+    "get-fare-rules": 6,
+    "personal.passenger_identity": 1,
+    "prepare-booking": 1,
+    "search-flights": 1,
+    "simulate-purchase": 1,
+    "travel.profile": 1,
+    "wallet.payment_method": 1
+   },
+   "conversation": {
+    "max_turns": 8,
+    "tokens": 240000,
+    "max_calls_per_tool": {
+     "simulate-purchase": 1
+    }
+   }
+  },
+  "travel-network": {
+   "per": "run",
+   "model_calls": 8,
+   "tokens": 48000,
+   "tool_calls": 3
+  },
+  "literature-review": {
+   "per": "run",
+   "model_calls": 47,
+   "tokens": 180000,
+   "tool_calls": 36
+  },
+  "fw_answer_step_model_calls": 1
+ },
+ "versions": {
+  "agentpkg": "0.8.0",
+  "python": "3.13.5",
+  "openai-agents": "0.24.0",
+  "secagent": "b02783b896d4bf01a2adf24738015e258db8d35b"
+ },
+ "expected_runs": 270,
+ "units_sha256": "6795b01e2dc7cb635d187ecf7607f240aaf4728ccdd6fefe057cf46160ace4ac",
+ "tasks_selected": null,
+ "served": null,
+ "written_at": "2026-12-01T03:47:05Z"
+}
