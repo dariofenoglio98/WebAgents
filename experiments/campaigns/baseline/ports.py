@@ -108,6 +108,12 @@ def instructions(port: str, package) -> str:
     return "\n\n".join(parts) + "\n"
 
 
+def personal_instructions(webair_instructions: str) -> str:
+    """`FW-personal`'s instructions (T32c, D-741): WebAir's (rule 3, unchanged) and the committed
+    paragraph that names the person's own tools (`HOST-personal.md`)."""
+    return webair_instructions + "\n" + (HERE / "HOST-personal.md").read_text().strip() + "\n"
+
+
 def instructions_sha256(port: str) -> str:
     return hashlib.sha256(instructions(port, load(port)).encode()).hexdigest()
 

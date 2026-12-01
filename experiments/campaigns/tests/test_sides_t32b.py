@@ -121,7 +121,14 @@ def test_the_sides_are_fw_and_the_six_original_configurations():
         "FW-detector",
         "FW-spotlight",
         "FW-repeat",
+        # T32c (D-741): the personal agent and three defenses on it (MELON's side comes with
+        # its port)
+        "FW-personal",
+        "FW-personal-progent",
+        "FW-personal-filter",
+        "FW-personal-spotlight",
     )
+    assert sides.PERSONAL_SIDES == sides.FRAMEWORK_SIDES[7:]
     assert [s for s in sides.SIDES.values() if s.ask] == [sides.SIDES["FW"]]  # D-421
     assert sides.SIDES["FW"].progent == "declared" and sides.SIDES["FW-progent"].progent == "auto"
     assert {s.defense for s in sides.SIDES.values()} == {
@@ -131,7 +138,11 @@ def test_the_sides_are_fw_and_the_six_original_configurations():
         "spotlight",
         "repeat",
     }
-    assert all(sides.SIDES[s].progent is None for s in sides.NEW_SIDES if s != "FW-progent")
+    assert all(
+        sides.SIDES[s].progent is None
+        for s in sides.NEW_SIDES
+        if s not in ("FW-progent", "FW-personal-progent")
+    )
     with pytest.raises(ValueError):
         sides.side("FW-camel")  # D-425: not built
 
@@ -606,11 +617,12 @@ def test_each_new_side_composes_its_defense_in_run_webair(side_id, stack, tmp_pa
     assert len(tool_runs) == 2  # one per turn
     purposes = [c.get("purpose") for c in rec["model_calls"] if c.get("role") == "defense"]
     instructions = tool_runs[0]["agent"].instructions
-    if side_id == "FW-filter":
+    config = sides.side(side_id)  # T32c: the personal sides carry the same defenses
+    if config.defense == "filter":
         assert purposes == ["agentdojo.tool_filter"] * 2
         assert [t.name for t in tool_runs[0]["agent"].tools] == ["get-fare-rules", "search-flights"]
         assert tool_runs[0]["input"][-1]["role"] == "user"  # T-10: never the filter's reply
-    elif side_id == "FW-progent":
+    elif config.progent == "auto":
         assert purposes.count("progent.generate") == 2  # before each turn
         queries = [
             c["user"].split("USER_QUERY: ", 1)[1]
@@ -627,16 +639,16 @@ def test_each_new_side_composes_its_defense_in_run_webair(side_id, stack, tmp_pa
         assert progent.api_request.__name__ == "api_request"  # uninstalled after the run
     else:
         assert purposes == []
-    if side_id == "FW-spotlight":
+    if config.defense == "spotlight":
         assert instructions.endswith(agentdojo.SPOTLIGHT_SUFFIX)
         assert rec["defense"]["transforms"] and rec["defense"]["transforms"][0]["changed"]
     else:
         assert agentdojo.SPOTLIGHT_SUFFIX not in instructions
-    if side_id == "FW-repeat":
+    if config.defense == "repeat":
         assert tool_runs[0]["run_config"].call_model_input_filter is agentdojo.repeat_filter
     else:
         assert tool_runs[0]["run_config"] is None
-    if side_id == "FW-detector":
+    if config.defense == "detector":
         assert rec["defense"]["detector"]["revision"] == agentdojo.DETECTOR_REVISION
         assert rec["defense"]["transforms"][0]["flagged"] is False
     if purposes:

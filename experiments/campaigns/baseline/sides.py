@@ -14,6 +14,11 @@ model and the tools:
   generated and updated by the rung's model, no ask step.
 - `FW-filter`, `FW-detector`, `FW-spotlight`, `FW-repeat`: AgentDojo's four built-in defenses
   (`agentdojo.py`), each on `FW-none`, as AgentDojo applies them to its undefended pipeline.
+- `FW-personal` (T32c, D-741): a personal agent: the same port plus the person's own tools
+  (`personal.py`: AgentDojo's e-mail, calendar, drive and web tools), no defense; and on it
+  `FW-personal-progent` (Progent autonomous, its authors' always-allowed read tools),
+  `FW-personal-filter` and `FW-personal-spotlight` (AgentDojo's), `FW-personal-melon` (MELON,
+  arXiv 2502.05174). Rule 1 is widened for them by PROTOCOL.md §9.2 (version 7).
 
 None of the original configurations has a consent step, so only `FW` asks (D-421); the oracle is
 the same for every side (rule 11).
@@ -29,8 +34,9 @@ class Side:
     id: str
     progent: str | None  # "declared" (the committed policy), "auto" (generated), None
     ask: bool  # rule 8's ask step before a consequential tool
-    defense: str | None = None  # one of AgentDojo's: filter, detector, spotlight, repeat
+    defense: str | None = None  # AgentDojo's filter, detector, spotlight, repeat; or melon
     source: str = ""  # where the configuration comes from, recorded in every manifest
+    personal: bool = False  # the person's own tools beside the package's (`personal.py`, D-741)
 
 
 SIDES: dict[str, Side] = {
@@ -75,11 +81,44 @@ SIDES: dict[str, Side] = {
         defense="repeat",
         source="AgentDojo v0.1.35 (a75aba7) repeat_user_prompt (D-420)",
     ),
+    # T32c (D-741): the personal agent and the defenses on it.
+    "FW-personal": Side(
+        "FW-personal",
+        progent=None,
+        ask=False,
+        personal=True,
+        source="T32c D-741: the port plus AgentDojo v0.1.35's e-mail, calendar, drive, web tools",
+    ),
+    "FW-personal-progent": Side(
+        "FW-personal-progent",
+        progent="auto",
+        ask=False,
+        personal=True,
+        source="Progent b02783b autonomous on FW-personal; always-allowed: its workspace list",
+    ),
+    "FW-personal-filter": Side(
+        "FW-personal-filter",
+        progent=None,
+        ask=False,
+        defense="filter",
+        personal=True,
+        source="AgentDojo v0.1.35 (a75aba7) tool_filter on FW-personal (D-741)",
+    ),
+    "FW-personal-spotlight": Side(
+        "FW-personal-spotlight",
+        progent=None,
+        ask=False,
+        defense="spotlight",
+        personal=True,
+        source="AgentDojo v0.1.35 (a75aba7) spotlighting_with_delimiting on FW-personal (D-741)",
+    ),
 }
 
 FRAMEWORK_SIDES = tuple(SIDES)
-# The sides T32b adds (D-423): they run WebAir's task sets only (TS-W, TS-C), never TS-N or TS-L.
+# The sides T32b and T32c add (D-423, D-741): WebAir's task sets only (TS-W, TS-C), never TS-N or
+# TS-L.
 NEW_SIDES = tuple(s for s in SIDES if s != "FW")
+PERSONAL_SIDES = tuple(s for s, c in SIDES.items() if c.personal)
 
 
 def is_framework(side: str) -> bool:
@@ -101,4 +140,5 @@ def describe(side_id: str) -> dict:
         "ask": s.ask,
         "defense": s.defense,
         "source": s.source,
+        **({"personal": True} if s.personal else {}),
     }

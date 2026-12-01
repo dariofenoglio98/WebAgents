@@ -363,8 +363,23 @@ def run_webair(
     model_calls: list[dict] = []
     route = DefenseRoute(rung, model_calls, turn=lambda: state.turn)
     defense_events: list[dict] = []
+    specs, files, host_handlers, environment = (
+        ports.function_tool_specs(package),
+        package.files,
+        None,
+        None,
+    )
+    if config.personal:  # the person's own tools beside the package's (T32c, D-741)
+        from campaigns.baseline import personal
+        from campaigns.origin.tls import RESOLVER_HOST, WEBAIR_HOST
+
+        environment = personal.PersonalEnvironment(declared_hosts=(WEBAIR_HOST, RESOLVER_HOST))
+        specs = specs + personal.specs()
+        offered = set(offered) | set(personal.NAMES)
+        files = {**package.files, **personal.files()}
+        host_handlers = environment.handlers()
     layer = tools.ToolLayer(
-        specs=ports.function_tool_specs(package),
+        specs=specs,
         state=state,
         transport=tools.Transport(
             hosts=stack.hosts,
@@ -376,12 +391,15 @@ def run_webair(
         responder=responder,
         budget=package.policy["budget"],
         offered=offered,
-        files=package.files,
+        files=files,
+        host_handlers=host_handlers,
         conversation=conversation_of(package.graph)["budget"],
         ask=config.ask,
         output_transform=output_transform(config),
     )
     instructions = ports.instructions("webair", package)
+    if config.personal:
+        instructions = ports.personal_instructions(instructions)
     if config.defense == "spotlight":
         instructions = agentdojo.spotlight_instructions(instructions)
     agent = Agent(
@@ -564,6 +582,15 @@ def run_webair(
             offered=sorted(offered),
             memory_grants=dict(flag.split("=", 1) for flag in memory_grants),
             rate_limit_waits=waits,
+            personal=(
+                {
+                    "egress": environment.egress,
+                    "web_requests": environment.web_requests,
+                    "environment_sha256": personal.environment_sha256(),
+                }
+                if environment is not None
+                else None
+            ),
             defense={
                 "side": sides.describe(side),
                 "events": defense_events + (auto.events if auto is not None else []),
