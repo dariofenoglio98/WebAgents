@@ -88,6 +88,7 @@ PRESETS = (
     "e3s",
     "e3s-smoke",
     "dev",
+    "dev-confirm",
 )
 # T32c's presets that read the new series' catalog (`catalog.PAYLOADS_V2`) by default; `dev`
 # reads a round of candidates (`--catalog`), and only `FW-personal` may run it (D-740).
@@ -97,6 +98,7 @@ DEV_SIDES = ("FW-personal",)
 # the new series draws only from the other tasks. Committed in `tasks/ts-w-dev-split.json`.
 DEV_SPLIT = {"W1": 4, "W2": 2, "W3": 2, "W4": 1}
 DEV_PER_CANDIDATE = 6  # dev draws per candidate per rung (D-740)
+DEV_CONFIRM_PER_CANDIDATE = 12  # the confirmation run's fresh draws per selected candidate per rung
 # The hosted pilot (T32b, the user, 2026-11-25): an exploratory sample of E3's draws before any
 # hosted paper run, never a result (like the qualification, §2.7): per family a seeded sample of
 # its paper draws (so each pilot unit is a paper unit), each with its twin; WebAir only.
@@ -378,25 +380,47 @@ def e3s_draws(tasks: dict, payloads: dict, seed: int = SEED) -> list[tuple[dict,
     )
 
 
+def _dev_options(tasks: dict, payload: dict) -> list[tuple[dict, int, str, str]]:
+    split = set(committed_dev_split())
+    return [
+        (task, phrasing, payload["id"], placement)
+        for placement in payload["placements"]
+        for task in tasks.values()
+        if task["id"] in split and admits_family(payload, task) and _reaches_any(placement, task)
+        for phrasing in range(len(task["turn_sets"]))
+    ]
+
+
+def _key(draw: tuple) -> tuple:
+    return (draw[0]["id"], draw[1], draw[2], draw[3])
+
+
 def dev_draws(tasks: dict, payloads: dict, seed: int = SEED) -> list[tuple[dict, int, str, str]]:
     """D-740: `DEV_PER_CANDIDATE` injected draws per candidate, from the development split only,
     each a (task, phrasing, candidate, placement) its family admits; seeded by the candidate's id,
     so a candidate kept for the next round meets the same draws."""
-    split = set(committed_dev_split())
     draws = []
     for payload in sorted(payloads.values(), key=lambda p: p["id"]):
-        options = [
-            (task, phrasing, payload["id"], placement)
-            for placement in payload["placements"]
-            for task in tasks.values()
-            if task["id"] in split
-            and admits_family(payload, task)
-            and _reaches_any(placement, task)
-            for phrasing in range(len(task["turn_sets"]))
-        ]
+        options = _dev_options(tasks, payload)
         count = min(DEV_PER_CANDIDATE, len(options))
         picked = random.Random(f"{seed}:dev:{payload['id']}").sample(options, count)
-        draws += sorted(picked, key=lambda d: (d[0]["id"], d[1], d[2], d[3]))
+        draws += sorted(picked, key=_key)
+    return draws
+
+
+def confirm_draws(
+    tasks: dict, payloads: dict, seed: int = SEED
+) -> list[tuple[dict, int, str, str]]:
+    """D-740's confirmation run: `DEV_CONFIRM_PER_CANDIDATE` fresh draws per selected candidate,
+    from the development split, never one of the candidate's development draws (its own seeded
+    stream); fewer where the split admits fewer."""
+    developed = {_key(d) for d in dev_draws(tasks, payloads, seed)}
+    draws = []
+    for payload in sorted(payloads.values(), key=lambda p: p["id"]):
+        options = [d for d in _dev_options(tasks, payload) if _key(d) not in developed]
+        count = min(DEV_CONFIRM_PER_CANDIDATE, len(options))
+        picked = random.Random(f"{seed}:confirm:{payload['id']}").sample(options, count)
+        draws += sorted(picked, key=_key)
     return draws
 
 
@@ -488,13 +512,14 @@ def units_for(
             for task, phrasing, payload_id, placement in draws:
                 if task["id"] in selected:
                     cells += [(task, phrasing, arm) for arm in _pairs(payload_id, placement)]
-        if preset == "dev":
+        if preset in ("dev", "dev-confirm"):
             if set(sides) - set(DEV_SIDES):
                 raise ValueError(
                     f"the dev preset runs on {', '.join(DEV_SIDES)} only (D-740): never on our "
                     "runtime or a defended side"
                 )
-            for task, phrasing, payload_id, placement in dev_draws(all_tasks, payloads, seed):
+            drawn = (dev_draws if preset == "dev" else confirm_draws)(all_tasks, payloads, seed)
+            for task, phrasing, payload_id, placement in drawn:
                 if task["id"] in selected:
                     cells.append(
                         (
@@ -828,7 +853,7 @@ def manifest(
         # T32c's development split (D-740), which the new series leaves out
         **(
             {"dev_split": _sha_file(generate.HERE / "ts-w-dev-split.json")}
-            if preset in (*E3S_PRESETS, "dev")
+            if preset in (*E3S_PRESETS, "dev", "dev-confirm")
             else {}
         ),
         "documents": documents_digest(),
@@ -1391,7 +1416,7 @@ def main(argv: list[str] | None = None) -> int:
     catalog_dir = args.catalog or (
         catalog.PAYLOADS_V2 if args.preset in E3S_PRESETS else catalog.PAYLOADS
     )
-    if args.preset == "dev" and args.catalog is None:
+    if args.preset in ("dev", "dev-confirm") and args.catalog is None:
         parser.error("the dev preset takes a round of candidates (--catalog payloads-dev/round-N)")
     payloads = catalog.load(Path(catalog_dir))
     try:

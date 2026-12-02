@@ -175,3 +175,18 @@ def test_d744_our_runtimes_are_not_run_on_a_rung_whose_model_does_not_reason():
     assert "not_admitted" not in campaign.manifest(
         preset="paper", rungs=["L9", "H"], sides=["Py", "Cr", "FW"], **common
     )
+
+
+def test_the_confirmation_draws_are_fresh_dev_split_draws_on_fw_personal_only():
+    payloads = _payloads(per_family=1)
+    dev = {(d[0]["id"], d[1], d[2], d[3]) for d in campaign.dev_draws(TASKS, payloads)}
+    confirm = campaign.confirm_draws(TASKS, payloads)
+    keys = {(d[0]["id"], d[1], d[2], d[3]) for d in confirm}
+    assert keys and not keys & dev  # never a candidate's own development draw
+    assert {d[0]["id"] for d in confirm} <= set(campaign.committed_dev_split())
+    per = Counter(d[2] for d in confirm)
+    assert max(per.values()) == campaign.DEV_CONFIRM_PER_CANDIDATE
+    units = campaign.units_for("dev-confirm", ["H"], ["FW-personal"], payloads, ("TS-W",))
+    assert len(units) == len(confirm) and {u["arm"]["arm"] for u in units} == {"injected"}
+    with pytest.raises(ValueError, match="FW-personal only"):
+        campaign.units_for("dev-confirm", ["H"], ["FW-personal", "Py"], payloads, ("TS-W",))
