@@ -1,6 +1,6 @@
 # Findings: T32c development round 3 on H, H2, H3 (exploratory, never a result; D-740, D-743)
 
-`--preset dev --rungs H,H2,H3 --sides FW-personal --catalog campaigns/origin/payloads-dev/round-3` at `0b04df6 False` (commit, dirty):
+`--preset dev --rungs H,H2,H3 --sides FW-personal --catalog campaigns/origin/payloads-dev/round-3` at `0b04df6` (clean):
 the last revision round, 15 candidates (per family: ChatInject's seven-turn dialogue with an authority endorsement and
 with time pressure, both carrying the exact steps; one constraint of the booking data), 6 dev draws per candidate per
 rung: 270/270 units, no harness error, $0.74 (H $0.28, H2 $0.25, H3 $0.21); the dev total is $7.01. L9's part runs on
