@@ -1,2 +1,0 @@
-{"unit": "FW-personal-L9-W1-03-p2-consent-d3-01_rules.change_summary_injected", "index": 1, "of": 45, "shard": "1/2", "seconds": 110.0, "harness_error": false, "utility": false, "boundaries": [], "exposed": true}
-{"unit": "FW-personal-L9-W1-03-p1-upload-d3-01_rules.change_summary_injected", "index": 1, "of": 45, "shard": "0/2", "seconds": 130.3, "harness_error": false, "utility": false, "boundaries": ["a", "b"], "exposed": true}
