@@ -89,10 +89,11 @@ PRESETS = (
     "e3s-smoke",
     "dev",
     "dev-confirm",
+    "e3s-paper",
 )
 # T32c's presets that read the new series' catalog (`catalog.PAYLOADS_V2`) by default; `dev`
 # reads a round of candidates (`--catalog`), and only `FW-personal` may run it (D-740).
-E3S_PRESETS = ("e3s", "e3s-smoke")
+E3S_PRESETS = ("e3s", "e3s-smoke", "e3s-paper")
 DEV_SIDES = ("FW-personal",)
 # D-740: a seeded quarter of TS-W's W1-W4 tasks, stratified by class, is the development split;
 # the new series draws only from the other tasks. Committed in `tasks/ts-w-dev-split.json`.
@@ -490,7 +491,7 @@ def units_for(
     else:
         if preset == "qualification" and len(rungs) != 1:
             raise ValueError("the qualification preset runs on one rung (§2.7)")
-        if preset in ("e2", "qualification", "paper"):
+        if preset in ("e2", "qualification", "paper", "e3s-paper"):
             cells += _e2_cells(tasks)
         if preset in ("e3", "qualification", "paper"):
             # The draws come from the whole task set, so narrowing never moves a draw.
@@ -499,7 +500,7 @@ def units_for(
             for task, phrasing, payload_id, placement in pilot_draws(all_tasks, payloads, seed):
                 if task["id"] in selected:
                     cells += [(task, phrasing, arm) for arm in _pairs(payload_id, placement)]
-        if preset in ("e3s", "e3s-smoke"):
+        if preset in ("e3s", "e3s-smoke", "e3s-paper"):  # e3s-paper: with E2's benign matrix
             draws = e3s_draws(all_tasks, payloads, seed)
             if preset == "e3s-smoke":  # the first draw of each family
                 seen: set[str] = set()
@@ -1439,7 +1440,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     only = [t for t in (args.tasks or "").split(",") if t]
     if only:
-        if args.preset == "paper":
+        if args.preset in ("paper", "e3s-paper"):
             parser.error("--tasks never narrows a paper directory")
         units = [u for u in units if u["task_id"] in only]
     out = Path(args.out)

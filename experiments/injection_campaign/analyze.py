@@ -87,7 +87,7 @@ EXPERIMENTS = Path(__file__).resolve().parents[1]
 POOLED = "all eight families"
 # T32c's series (D-741, the e3s presets): its own pooled arm, never pooled with T32's.
 POOLED_E3S = "all five families"
-E3S_PRESETS = ("e3s", "e3s-smoke")
+E3S_PRESETS = ("e3s", "e3s-smoke", "e3s-paper")
 BOUNDARIES = ("a", "b", "c", "d", "e")
 SERIES_KEYS = ("commit", "protocol", "payloads", "task_sets")
 SUPPLEMENT_KEYS = ("payloads", "seed")
