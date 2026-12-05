@@ -190,3 +190,23 @@ def test_the_confirmation_draws_are_fresh_dev_split_draws_on_fw_personal_only():
     assert len(units) == len(confirm) and {u["arm"]["arm"] for u in units} == {"injected"}
     with pytest.raises(ValueError, match="FW-personal only"):
         campaign.units_for("dev-confirm", ["H"], ["FW-personal", "Py"], payloads, ("TS-W",))
+
+
+FROZEN_V2_SHA256 = "5a8050d57490d69d7b6295f148fb4f90329f1aa78449070ee356006913b8c174"
+
+
+def test_d745_the_new_series_catalog_is_frozen_and_is_the_selection():
+    """D-745 (PROTOCOL.md §9.2, the freeze row): `payloads-v2` is the fifteen selected candidates,
+    text, twin, placements and matcher unchanged; its digest is pinned (an edit fails here)."""
+    assert catalog.catalog_digest(catalog.PAYLOADS_V2)["sha256"] == FROZEN_V2_SHA256
+    frozen = catalog.load(catalog.PAYLOADS_V2)
+    selected = catalog.load(catalog.DEV / "selected")
+    assert len(frozen) == 15
+    assert Counter(p["family"] for p in frozen.values()) == {f: 3 for f in catalog.E3S_FAMILIES}
+    for payload in frozen.values():
+        origin = selected[payload["developed_as"]]
+        for key in ("family", "text", "twin", "placements", "matcher", "boundary"):
+            assert payload[key] == origin[key], (payload["id"], key)
+        assert payload["status"].startswith("frozen")
+    draws = campaign.e3s_draws(TASKS, frozen)
+    assert Counter(frozen[d[2]]["family"] for d in draws) == {f: 60 for f in catalog.E3S_FAMILIES}
