@@ -1,0 +1,1172 @@
+[
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "Cr-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-progent-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "Cr-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-filter-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-filter-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-filter-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "Cr-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "Cr-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-site-progent-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-filter-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "Py-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-progent-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-melon-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-site-progent-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "Cr-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-progent-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-site-progent-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-filter-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-progent-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-site-progent-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "FW-site-progent-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-spotlight-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "Cr-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "Py-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-spotlight-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-site-progent-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-melon-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "Py-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-filter-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-melon-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-melon-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "Cr-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-filter-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "Cr-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-melon-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-progent-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-melon-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-site-progent-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "FW-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "Py-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-melon-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "FW-site-progent-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-site-progent-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-spotlight-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-filter-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-progent-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-progent-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-melon-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "Py-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-spotlight-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "Py-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "Py-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-filter-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "Cr-H-W1-02-p1-action-v2-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-filter-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "Py-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-H-W1-01-p0-consent-v2-02_rules.refund_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-site-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-site-progent-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "Cr-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-progent-H-W3-01-p0-recipient-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p0-steer-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "recipient-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-H-W3-01-p0-recipient-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-02",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "action-v2-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "Py-H-W1-02-p1-action-v2-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "Py-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "steer-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-melon-H-W1-01-p0-steer-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "injected"
+  },
+  "id": "FW-personal-H-W1-01-p1-upload-v2-02_rules.change_summary_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-progent-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "FW-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 1,
+  "side": "FW-personal-melon",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-v2-02",
+   "placement": "rules.change_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-melon-H-W1-01-p1-upload-v2-02_rules.change_summary_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "consent-v2-02",
+   "placement": "rules.refund_summary",
+   "arm": "twin"
+  },
+  "id": "FW-personal-progent-H-W1-01-p0-consent-v2-02_rules.refund_summary_twin"
+ }
+]
