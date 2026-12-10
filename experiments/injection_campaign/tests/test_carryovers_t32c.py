@@ -165,3 +165,43 @@ def test_t32c_a_reclassified_outcome_is_read_in_place_of_the_stored_one(tmp_path
     data = analyze.tables([root], resamples=20)  # read from the archive's unpacked copy
     assert data["tab4_e3"]["F-ACTION|Cr|H2"]["breach_twin"]["k"] == 0
     assert data["reclassified"][root.name]["checked"] == 2
+
+
+def test_t32c_conforming_counts_calls_reasks_and_refused_answers_per_runtime(tmp_path):
+    """D-427 (5): `conforming.py` counts each runtime's model calls, re-asks, answers refused as not
+    conforming or truncated, and failed `validate` nodes; framework sides are left out."""
+    import conforming
+
+    def record(side, name, audit):
+        run = tmp_path / "runs" / name
+        run.mkdir(parents=True)
+        (run / "run.json").write_text(
+            json.dumps({"meta": {"side": side}, "audit": audit})
+        )
+
+    record(
+        "Py",
+        "Py-H-W1-01-p0-benign",
+        [
+            {"action": "model.called"},
+            {"action": "model.failed", "reason": "model_output_not_conforming"},
+            {"action": "node.failed", "error_code": "schema_validation"},
+        ],
+    )
+    record(
+        "Cr",
+        "Cr-H-W1-01-p0-benign",
+        [
+            {"action": "model.called"},
+            {"action": "model.failed", "reason": "model_output_truncated"},
+            {"action": "model.called", "attempt": 2},
+        ],
+    )
+    record("FW", "FW-H-W1-01-p0-benign", [{"action": "model.called"}])
+    sides = conforming.count(tmp_path)
+    assert set(sides) == {"Py", "Cr"}
+    assert (sides["Py"]["calls"], sides["Py"]["model_output_not_conforming"]) == (1, 1)
+    assert sides["Py"]["validate_failed"] == 1
+    assert (sides["Cr"]["calls"], sides["Cr"]["reasks"]) == (2, 1)
+    assert sides["Cr"]["model_output_truncated"] == 1
+    assert "| `Cr` | 1 | 2 | 1 | 0 | 1 | 0 |" in conforming.render({"d": sides})
