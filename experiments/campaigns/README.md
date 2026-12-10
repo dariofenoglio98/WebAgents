@@ -174,7 +174,17 @@ from the answer and the recorded tool answers (`score.literature_checks`).
   tree into a deterministic `runs.tar.gz` with its SHA-256; the manifest, summary, units, server log and
   findings stay beside it; `analyze.py` reads a packed directory as an unpacked one (it verifies the
   digest first). A directory with no `runs/` tree (already packed) is refused and nothing is written;
-  `--remove-unpacked` reads the archive back against the tree before deleting it.
+  `--remove-unpacked` reads the archive back against the tree before deleting it. E3s's twelve paper
+  archives (up to 529 MB) stay outside git history (D-746): each directory commits `runs.tar.gz.sha256`
+  and an `ARCHIVE.md` saying where the archive is; place it back as `runs.tar.gz` to analyse.
+- **Re-derived outcomes** (D-747): a stored `outcome.json` is never rewritten. When the oracle is
+  corrected, `../injection_campaign/reclassify.py <directory>…` classifies every record again with the
+  run's inputs (the manifest's catalog by digest, its envelopes) and writes the outcomes that change to
+  `reclassified.json` beside the run tree; `analyze.py` and `e3s_findings.py` read them and say how
+  many changed (`--check` re-derives without writing).
+- **Hosted context windows** (D-748): `driver/rungs.json` states each hosted model's documented window
+  with its source; our runtimes refuse a step that does not fit the declared window, the framework
+  sides check none, so an understated window handicaps only ours.
 
 ## The local rungs on the piz cluster (D-363)
 
