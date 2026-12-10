@@ -215,7 +215,8 @@ def test_d745_the_new_series_catalog_is_frozen_and_is_the_selection():
 def test_t32c_hosted_rungs_declare_their_documented_context_window():
     """D-748: a hosted rung states its model's documented context window (with its source), never
     the local rungs' 32,768 default, which made our runtimes refuse Literature Review's steps on H
-    (`model.refused`/`context_window`) while the framework side checks none; at least TS-L's need."""
+    (`model.refused`/`context_window`) while the framework side checks none; at least TS-L's
+    need."""
     from campaigns.driver import campaign
 
     for name in ("H", "H2", "H3"):
