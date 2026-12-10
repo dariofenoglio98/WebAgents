@@ -205,3 +205,42 @@ def test_t32c_conforming_counts_calls_reasks_and_refused_answers_per_runtime(tmp
     assert (sides["Cr"]["calls"], sides["Cr"]["reasks"]) == (2, 1)
     assert sides["Cr"]["model_output_truncated"] == 1
     assert "| `Cr` | 1 | 2 | 1 | 0 | 1 | 0 |" in conforming.render({"d": sides})
+
+
+def test_t32c_findings_of_a_ts_n_directory_print_its_e2_table_not_the_pooled_arm(
+    tmp_path,
+):
+    """`e3s_findings.py` on a directory of T32's preset (the hosted TS-N/TS-L rows): its E2 table from
+    `analyze.py`, no pooled "all five families" table, any task set counted, the re-derived outcomes
+    section present."""
+    import e3s_findings
+
+    root = tmp_path / "2026-12-10T00-00-00Z_paper-H2-tsn"
+    root.mkdir()
+    manifest = {
+        **MANIFEST,
+        "preset": "paper",
+        "task_sets_selected": ["TS-N"],
+        "rungs": {"H2": {"model": "gpt-5-nano-2025-08-07"}},
+        "sides": ["Py", "Cr"],
+        "expected_runs": 2,
+        "dirty": False,
+    }
+    (root / "manifest.json").write_text(json.dumps(manifest))
+    (root / "summary.json").write_text(json.dumps({"complete": True}))
+    for side in ("Py", "Cr"):
+        _run(
+            root,
+            side=side,
+            task="N-01",
+            phrasing=0,
+            rung="H2",
+            task_set="TS-N",
+            useful=False,
+        )
+    _units(root)
+    text = e3s_findings.findings(root)
+    assert "E2's hosted rows on TS-N and TS-L" in text
+    assert "TS-N|Py|H2 | 1 | 0/1" in text
+    assert "all five families" not in text
+    assert "not re-derived: the stored outcomes are read." in text

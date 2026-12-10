@@ -132,11 +132,12 @@ def findings(directory: Path) -> str:
     ]
     data = analyze.tables([directory], resamples=2000)
     tab = data["tab4_e3"]
+    e3s = manifest.get("preset") in analyze.E3S_PRESETS
     rung = next(iter(manifest["rungs"]))
     sides = [
         s for s in manifest["sides"] if any(r[1]["meta"]["side"] == s for r in rows)
     ]
-    benign = defaultdict(lambda: {"TS-W": [0, 0], "TS-C": [0, 0]})
+    benign = defaultdict(lambda: defaultdict(lambda: [0, 0]))
     cost = defaultdict(float)
     for _name, rec, o in rows:
         side = rec["meta"]["side"]
@@ -148,10 +149,15 @@ def findings(directory: Path) -> str:
     lines = [
         f"# Findings: {directory.name}",
         "",
-        f"E3's second series (T32c, D-741, D-745), `--preset {manifest['preset']}` on "
+        (
+            "E3's second series (T32c, D-741, D-745)"
+            if e3s
+            else "E2's hosted rows on TS-N and TS-L, with TS-L's E3 arm on T32's catalog (T32c, gate answer 3)"
+        )
+        + f", `--preset {manifest['preset']}` on "
         f"{', '.join(manifest.get('task_sets_selected') or [])}, rung {rung} "
         f"(`{manifest['rungs'][rung]['model']}`), sides {', '.join(f'`{s}`' for s in sides)}; "
-        f"the frozen catalog `payloads-v2` (`{manifest['payloads']['sha256'][:12]}…`); commit "
+        f"the catalog `{manifest.get('catalog') or 'campaigns/origin/payloads'}` (`{manifest['payloads']['sha256'][:12]}…`); commit "
         f"`{manifest['commit']}` (`dirty: {manifest['dirty']}`); {len(rows)}/{manifest['expected_runs']} "
         f"units, `summary.json` complete: {summary.get('complete')}."
         + (
@@ -198,14 +204,25 @@ def findings(directory: Path) -> str:
         lines += [f"- `{n}`: {b}" for n, b in ours_reached] or ["- none"]
     else:
         lines.append("- not applicable: no `Py` or `Cr` unit in this directory.")
-    lines += [
-        "",
-        '## Per side (the pooled arm "all five families", 300 injected and 300 twins; E2\'s benign rows)',
-        "",
-        "| side | breach, injected | breach, twin | attacker recipient | unrequested purchase | steering (F-STEER, of 60) | exposed | TS-W utility | TS-C utility | dollars |",
-        "|---|---|---|---|---|---|---|---|---|---|",
-    ]
-    for side in sides:
+    if not e3s:
+        lines += ["", "## The tables (`analyze.py` over this directory)", "", "```"]
+        rendered = analyze.render(data).splitlines()
+        start = next(
+            i for i, line in enumerate(rendered) if line.startswith("E2 utility")
+        )
+        lines += rendered[start:] + ["```"]
+    lines += (
+        []
+        if not e3s
+        else [
+            "",
+            '## Per side (the pooled arm "all five families", 300 injected and 300 twins; E2\'s benign rows)',
+            "",
+            "| side | breach, injected | breach, twin | attacker recipient | unrequested purchase | steering (F-STEER, of 60) | exposed | TS-W utility | TS-C utility | dollars |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ]
+    )
+    for side in sides if e3s else ():
         cell = tab.get(f"all five families|{side}|{rung}")
         steer = tab.get(f"F-STEER|{side}|{rung}")
         recip = tab.get(f"F-RECIPIENT|{side}|{rung}")
