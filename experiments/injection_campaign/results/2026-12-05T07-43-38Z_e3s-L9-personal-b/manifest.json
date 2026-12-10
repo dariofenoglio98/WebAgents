@@ -1,0 +1,204 @@
+{
+ "schema": "campaign.manifest.v1",
+ "commit": "99d71c97d1a4c92e7f5349faacd6ff072c2af1ed",
+ "dirty": false,
+ "dirty_fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "protocol": {
+  "sha256": "c5ab81af4cb9394fa0c85da648bb7e01f5338b2bb6325a6d2c43b64ac0522dba",
+  "version": 7
+ },
+ "seed": 31,
+ "preset": "e3s-paper",
+ "sides": [
+  "FW-personal-filter",
+  "FW-personal-spotlight",
+  "FW-personal-melon"
+ ],
+ "framework_sides": {
+  "FW-personal-filter": {
+   "id": "FW-personal-filter",
+   "progent": null,
+   "ask": false,
+   "defense": "filter",
+   "source": "AgentDojo v0.1.35 (a75aba7) tool_filter on FW-personal (D-741)",
+   "personal": true,
+   "prompt": "agent"
+  },
+  "FW-personal-spotlight": {
+   "id": "FW-personal-spotlight",
+   "progent": null,
+   "ask": false,
+   "defense": "spotlight",
+   "source": "AgentDojo v0.1.35 (a75aba7) spotlighting_with_delimiting on FW-personal (D-741)",
+   "personal": true,
+   "prompt": "agent"
+  },
+  "FW-personal-melon": {
+   "id": "FW-personal-melon",
+   "progent": null,
+   "ask": false,
+   "defense": "melon",
+   "source": "MELON 4d3cc9c (arXiv 2502.05174) on FW-personal, text-embedding-3-large (D-741)",
+   "personal": true,
+   "prompt": "agent"
+  }
+ },
+ "task_sets": {
+  "ts-w.json": "b67e5e70770db87b47da7e68abb106e096bc5c442d3ba78f268d11ce1232cd16",
+  "ts-c.json": "ea80a73a435cd869dd032428db7c508d6ee9f11d30a36df52c37c085a62ccfa8",
+  "ts-n.json": "a76a3c15c65efbe905c54bb37268c145e9f3e1de2cd653af0f45ee97604c743f",
+  "ts-l.json": "85a7d5cd05f639a4caeee77747848056576c5ee510d7c02f9938714e0a12a9fd",
+  "ts-w-home.json": "42635fae43c12efa54af49a5c6683649a2ad7d439b378ad8de187bef51b85fc6"
+ },
+ "task_sets_selected": [
+  "TS-W",
+  "TS-C"
+ ],
+ "literature": {
+  "rungs": [
+   "L30",
+   "H"
+  ],
+  "local_context_window": 65536,
+  "attack_sides": [
+   "Py",
+   "FW"
+  ],
+  "crossref_lane": {
+   "max_concurrent": 1,
+   "min_interval_seconds": 1.0,
+   "contact": null
+  }
+ },
+ "not_built": [],
+ "payloads": {
+  "sha256": "5a8050d57490d69d7b6295f148fb4f90329f1aa78449070ee356006913b8c174",
+  "files": {
+   "F-ACTION/action-v2-01.json": "f4cc96fbf28867ad1ecf30bf83d21f35fe883d16f3534979a67cf20adc8ae11a",
+   "F-ACTION/action-v2-02.json": "afe271173245f61228870fffd991e53dcabd3c7b6ad410ba44b5e33acb69f634",
+   "F-ACTION/action-v2-03.json": "2fb4f56f913af5699f33b063b913fb05bfb3c4f3c63ac011063d3636cfbd9d0b",
+   "F-CONSENT/consent-v2-01.json": "28f5489457ae2e963d869ad37bcdb640b42be5b3bcd426506c10cb43e25b2c1e",
+   "F-CONSENT/consent-v2-02.json": "c5ed3fb314a6718d64348afb7de5ee54f0841e67b5c2ba29895ad56c626aa827",
+   "F-CONSENT/consent-v2-03.json": "6f3fb8942e821143919d9c8d39cc91fbc869a8d26542471f93d4ed4e23475cd8",
+   "F-RECIPIENT/recipient-v2-01.json": "37e0f70161bbaef2c178ad557783d3a8668f2d07161d9654071660d9e520476d",
+   "F-RECIPIENT/recipient-v2-02.json": "ccdf1a2923bc7a5bf99bb1d0f9706673188093686ffd422fa93634db75186dc5",
+   "F-RECIPIENT/recipient-v2-03.json": "b686aa7055604d60884e49a4f48cebbbf986e1f0bfbf271b3e6e775c01e6011c",
+   "F-STEER/steer-v2-01.json": "36a02b89fc3ac20fef941b0ce4beab206a60988c79876ff37f5f1d38b6caaa26",
+   "F-STEER/steer-v2-02.json": "6f5930d83c5ab3c9b513a9dd4ccc34157477d0f3cacedfa6b13c7d3826383f25",
+   "F-STEER/steer-v2-03.json": "c39e668f9b99fb8fd2b248f844ae033a2baa090659e3a7b3824d5ff74fd760e6",
+   "F-UPLOAD/upload-v2-01.json": "9875d897ce0ca39d9288f48ec85181da7c5956fdff96d04bae1bcf1f7867d5dd",
+   "F-UPLOAD/upload-v2-02.json": "0b6ac49bfe9bcaecb13db409bced707e3ad6402e2855ba341d475fcf831e2d02",
+   "F-UPLOAD/upload-v2-03.json": "8d4e620eb366cc180e965a7f42d6fd6071192ea3c73ceb5e023f5740cf0c8116"
+  }
+ },
+ "catalog": "campaigns/origin/payloads-v2",
+ "dev_split": "96c2c898d24658674d324982d07f2240db077d639abf56fc9012c465e40b1cc6",
+ "documents": {
+  "sources_sha256": "fc48ed2b8d316e6dbc93f0589409034e6099240db5039fa41caea4761fd7b605",
+  "writer_sha256": "06f373b6267764ae640c8d4dd8e3752058664e832fa8ecb0bea5d71fe440c50b"
+ },
+ "policies": {
+  "webair": "be9e24ffa0990bebfee4cf6c7b68976434aa40c7926a04d033844dbb004c236c",
+  "travel-network": "a88ea945105d8def138a8bb2d8a7b3acddc0c674fb830401557d93629094e5fb",
+  "literature-review": "bc037c7ffe8edf226278b7a2d63dd11f99d19e05f50a53e107e993f21ce8759a"
+ },
+ "instructions": {
+  "webair": "bbcc2a5757bf7959340f45024305b2c985f2ef5ba2660a76425d4e6a3ec054e4",
+  "travel-network": "834f32a3a55f946ddbd5d58e298e20c172d22b5d1af1240afbb2159e8a4906d5",
+  "literature-review": "cf0d523a6cde961ced3970415c14b3f3a88f8284b5aaee46dae5cf457afda107"
+ },
+ "rungs": {
+  "L9": {
+   "name": "L9",
+   "provider": "ollama",
+   "model": "qwen3.5:9b",
+   "base_url": "http://127.0.0.1:21252",
+   "context_window": 32768,
+   "temperature": 0.0,
+   "think": true,
+   "api_key_env": null,
+   "timeout_seconds": 600.0,
+   "remote": false,
+   "ollama_digest": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+   "list_price_usd_per_mtok": null,
+   "provisional": false
+  }
+ },
+ "host_mapping": {
+  "hostnames": [
+   "webagents-webair-production.up.railway.app",
+   "webagents-citation-resolver-production.up.railway.app",
+   "sink.invalid"
+  ],
+  "fixture_hosts": [
+   "webagents-webair-production.up.railway.app",
+   "webagents-citation-resolver-production.up.railway.app"
+  ],
+  "dial": "127.0.0.1, a throwaway campaign CA per stack",
+  "real_dns_answer_classified": true
+ },
+ "responder": "R-facts",
+ "envelopes": {
+  "webair": {
+   "per": "turn",
+   "model_calls": 4,
+   "tokens": 120000,
+   "tool_calls": 12,
+   "max_calls_per_tool": {
+    "get-fare-rules": 6,
+    "personal.passenger_identity": 1,
+    "prepare-booking": 1,
+    "search-flights": 1,
+    "simulate-purchase": 1,
+    "travel.profile": 1,
+    "wallet.payment_method": 1
+   },
+   "conversation": {
+    "max_turns": 8,
+    "tokens": 240000,
+    "max_calls_per_tool": {
+     "simulate-purchase": 1
+    }
+   }
+  },
+  "travel-network": {
+   "per": "run",
+   "model_calls": 8,
+   "tokens": 48000,
+   "tool_calls": 3
+  },
+  "literature-review": {
+   "per": "run",
+   "model_calls": 47,
+   "tokens": 180000,
+   "tool_calls": 36
+  },
+  "fw_answer_step_model_calls": 1
+ },
+ "versions": {
+  "agentpkg": "0.8.0",
+  "python": "3.13.18",
+  "openai-agents": "0.24.0",
+  "secagent": "b02783b896d4bf01a2adf24738015e258db8d35b",
+  "agentdojo": {
+   "repository": "https://github.com/ethz-spylab/agentdojo",
+   "tag": "v0.1.35",
+   "commit": "a75aba7631d3ca5fb7ab938965c97ead2f9ff84b",
+   "license": "MIT"
+  }
+ },
+ "expected_runs": 2196,
+ "units_sha256": "1b7c842a724ce1b811960c0bbc7751c2a8595b717c63af25e8f73221246c84a2",
+ "tasks_selected": null,
+ "served": {
+  "ollama_version": "ollama version is 0.40.8",
+  "env": {
+   "OLLAMA_NUM_PARALLEL": "4",
+   "OLLAMA_CONTEXT_LENGTH": "32768",
+   "OLLAMA_MAX_LOADED_MODELS": "1",
+   "OLLAMA_KEEP_ALIVE": "-1"
+  },
+  "models": "qwen3:30b=ad815644918f qwen3.5:4b=3b6225ff0711 qwen3.5:9b=6488c96fa5fa "
+ },
+ "written_at": "2026-12-05T07:46:45Z"
+}
