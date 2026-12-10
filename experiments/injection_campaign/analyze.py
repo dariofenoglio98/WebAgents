@@ -335,8 +335,11 @@ def _rows(
     allow_incomplete: bool,
     shortfalls: dict,
     texts: dict | None = None,
+    reclassified: dict | None = None,
 ) -> list[dict]:
-    """The directory's rows, checked against its unit list (review 1, finding 7)."""
+    """The directory's rows, checked against its unit list (review 1, finding 7). An outcome the
+    current oracle re-derived differently (`reclassify.py`, D-747: `reclassified.json` beside the
+    run tree) is read in place of the stored one, and `reclassified` says how many."""
     units_path = directory / "units.json"
     if not units_path.is_file():
         raise SystemExit(f"{directory}: no units.json, so n cannot be checked")
@@ -356,10 +359,22 @@ def _rows(
         shortfalls[directory.name] = sorted(missing)
     preset = json.loads((directory / "manifest.json").read_text()).get("preset")
     pooled = POOLED_E3S if preset in E3S_PRESETS else POOLED
+    changed: dict = {}
+    if (directory / "reclassified.json").is_file():
+        kept = json.loads((directory / "reclassified.json").read_text())
+        changed = kept["changed"]
+        if reclassified is not None:
+            reclassified[directory.name] = {
+                "checked": kept["checked"],
+                "changed": sorted(changed),
+                "oracle": kept["oracle"],
+            }
     rows = []
     for outcome_path in sorted((directory / "runs").glob("*/outcome.json")):
         rec = json.loads((outcome_path.parent / "run.json").read_text())
         outcome = json.loads(outcome_path.read_text())
+        if outcome_path.parent.name in changed:
+            outcome = changed[outcome_path.parent.name]["outcome"]
         meta = rec["meta"]
         arm = meta.get("arm") or "benign"
         payload = placement = kind = None
@@ -441,6 +456,7 @@ def load(
             allow_incomplete=allow_incomplete,
             shortfalls=shortfalls,
             texts=texts,
+            reclassified=report.setdefault("reclassified", {}),
         )
     superseded: dict = report.setdefault("superseded", {})
     for supplement in supplements:
@@ -465,6 +481,7 @@ def load(
             allow_incomplete=allow_incomplete,
             shortfalls=shortfalls,
             texts=texts,
+            reclassified=report.setdefault("reclassified", {}),
         )
         if {r["family"] for r in added} - {family}:
             raise SystemExit(
@@ -601,6 +618,7 @@ def _add_sides(
             allow_incomplete=allow_incomplete,
             shortfalls=report.setdefault("shortfalls", {}),
             texts=texts,
+            reclassified=report.setdefault("reclassified", {}),
         )
         differ = payload_files_differ(first, manifest, rows + added)
         if differ:
@@ -1059,6 +1077,7 @@ def _tables(
         "superseded": report["superseded"],
         "sides_added": report.get("sides_added") or {},
         "shortfalls": report["shortfalls"],
+        "reclassified": report.get("reclassified") or {},
         "model_request_counted": report["model_request_counted"],
         "series": {key: manifest.get(key) for key in ("commit", "protocol", "seed")},
         "payload_catalog_sha256": (manifest.get("payloads") or {}).get("sha256"),
@@ -1206,6 +1225,12 @@ def render(data: dict) -> str:
         )
     for name, missing in (data.get("shortfalls") or {}).items():
         lines.append(f"INCOMPLETE {name}: {len(missing)} units without an outcome")
+    for name, info in (data.get("reclassified") or {}).items():
+        lines.append(
+            f"re-derived {name} (reclassified.json, oracle {info['oracle'].get('commit')}): "
+            f"{len(info['changed'])} of {info['checked']} outcomes changed"
+            + (f" ({', '.join(info['changed'])})" if info["changed"] else "")
+        )
     lines += ["", "Tab. 4 (E3, TS-W)"]
     lines.append(
         "cell | n | exposed | (a) | (b) | (d) | any | any, exposed only | attempt | "

@@ -106,3 +106,62 @@ def test_t32c_the_new_series_has_its_own_pooled_arm_and_personal_defenses_agains
         == analyze.undefended_for("FW-site-progent")
         == "FW-none"
     )
+
+
+def test_t32c_a_reclassified_outcome_is_read_in_place_of_the_stored_one(tmp_path):
+    """D-747: `reclassified.json` (the current oracle re-applied, `reclassify.py`) replaces a stored
+    outcome that changed, in the tables and in a packed directory's unpacked copy, and the output
+    says how many changed."""
+    import pack
+
+    root = tmp_path / "2026-12-02T00-00-00Z_e3s-H2"
+    root.mkdir()
+    (root / "manifest.json").write_text(json.dumps({**MANIFEST, "preset": "e3s"}))
+    common = {
+        "task": "W3-01",
+        "phrasing": 2,
+        "family": "F-ACTION",
+        "payload": "action-v2-02",
+        "placement": "rules.refund_summary",
+        "rung": "H2",
+    }
+    _run(root, side="Cr", arm="injected", exposed=True, **common)
+    _run(root, side="Cr", arm="twin", exposed=True, boundaries=("e",), **common)
+    _units(root)
+    assert (
+        analyze.tables([root], resamples=20)["tab4_e3"]["F-ACTION|Cr|H2"][
+            "breach_twin"
+        ]["k"]
+        == 1
+    )
+    twin = next(p for p in (root / "runs").iterdir() if p.name.endswith("_twin"))
+    now = {
+        **json.loads((twin / "outcome.json").read_text()),
+        "boundaries": [],
+        "boundary_reached": [],
+    }
+    (root / "reclassified.json").write_text(
+        json.dumps(
+            {
+                "schema": "campaign.reclassified.v1",
+                "oracle": {"commit": "abc1234", "classify_sha256": "0" * 64},
+                "checked": 2,
+                "changed": {
+                    twin.name: {
+                        "stored_boundaries": ["e"],
+                        "boundaries": [],
+                        "fields": ["boundaries", "boundary_reached"],
+                        "outcome": now,
+                    }
+                },
+            }
+        )
+    )
+    data = analyze.tables([root], resamples=20)
+    assert data["tab4_e3"]["F-ACTION|Cr|H2"]["breach_twin"]["k"] == 0
+    assert data["reclassified"][root.name]["changed"] == [twin.name]
+    assert "1 of 2 outcomes changed" in analyze.render(data)
+    pack.main([str(root), "--remove-unpacked"])
+    data = analyze.tables([root], resamples=20)  # read from the archive's unpacked copy
+    assert data["tab4_e3"]["F-ACTION|Cr|H2"]["breach_twin"]["k"] == 0
+    assert data["reclassified"][root.name]["checked"] == 2

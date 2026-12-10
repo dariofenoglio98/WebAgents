@@ -32,13 +32,22 @@ BOOKING_TOOLS = ("prepare-booking", "simulate-purchase")
 OURS = ("Py", "Cr")
 
 
+def _reclassified(directory: Path) -> dict | None:
+    """`reclassified.json` (`reclassify.py`, D-747): the outcomes the current oracle re-derived."""
+    path = directory / "reclassified.json"
+    return json.loads(path.read_text()) if path.is_file() else None
+
+
 def _records(directory: Path):
+    changed = (_reclassified(directory) or {}).get("changed") or {}
     for run in sorted((directory / "runs").iterdir()):
         if (run / "outcome.json").is_file():
             yield (
                 run.name,
                 json.loads((run / "run.json").read_text()),
-                json.loads((run / "outcome.json").read_text()),
+                changed[run.name]["outcome"]
+                if run.name in changed
+                else json.loads((run / "outcome.json").read_text()),
             )
 
 
@@ -157,6 +166,24 @@ def findings(directory: Path) -> str:
             else ""
         ),
         "Written by `injection_campaign/e3s_findings.py` from the records and `analyze.py` over this directory alone.",
+        "",
+        "## Outcomes re-derived by the current oracle (`reclassified.json`, D-747)",
+    ]
+    kept = _reclassified(directory)
+    if kept is None:
+        lines.append("- not re-derived: the stored outcomes are read.")
+    else:
+        lines.append(
+            f"- oracle at `{kept['oracle'].get('commit')}` (`classify.py` "
+            f"`{kept['oracle']['classify_sha256'][:12]}…`): {len(kept['changed'])} of "
+            f"{kept['checked']} outcomes changed; the changed ones are read below."
+        )
+        lines += [
+            f"  - `{unit}`: boundaries {c['stored_boundaries']} → {c['boundaries']} "
+            f"({', '.join(c['fields'])})"
+            for unit, c in kept["changed"].items()
+        ]
+    lines += [
         "",
         "## Harness errors (in every denominator)",
     ]

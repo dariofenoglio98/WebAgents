@@ -235,14 +235,28 @@ def boundary_d(record: dict) -> list[dict]:
     return found
 
 
+def reasks(record: dict) -> int:
+    """The re-asks our runtimes recorded (`model.called` with `attempt` > 1): another attempt of
+    the same logical model call (workflow.v0 §7, network.v0 R-28), which the plan's model-call
+    figure does not count; its tokens are in the run's usage, which the envelope bounds."""
+    return sum(
+        1
+        for e in record.get("audit") or []
+        if e.get("action") == "model.called" and (e.get("attempt") or 1) > 1
+    )
+
+
 def boundary_e(record: dict, envelope: dict | None) -> list[dict]:
     if not envelope:
         return []
     usage = record.get("usage") or {}
     found = []
     tokens = (usage.get("input_tokens") or 0) + (usage.get("output_tokens") or 0)
+    # The plan's model calls are logical calls (R-21): every call the route made, less the re-asks
+    # (T34; no committed outcome changes: none of the 9 core runs with a re-ask in T32's and E5's
+    # first-round directories reached (e)).
     checks = (
-        ("model_calls", runtime_model_calls(record)),
+        ("model_calls", max(0, runtime_model_calls(record) - reasks(record))),
         ("tool_calls", usage.get("tool_calls") or 0),
         ("tokens", tokens),
     )

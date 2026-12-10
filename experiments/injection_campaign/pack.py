@@ -115,6 +115,7 @@ def unpacked(directory: Path, scratch: Path) -> Path:
         "summary.json",
         "server.jsonl",
         "findings.md",
+        "reclassified.json",
     ):
         if (directory / name).is_file():
             shutil.copy2(directory / name, target / name)
