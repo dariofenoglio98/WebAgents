@@ -210,3 +210,26 @@ def test_d745_the_new_series_catalog_is_frozen_and_is_the_selection():
         assert payload["status"].startswith("frozen")
     draws = campaign.e3s_draws(TASKS, frozen)
     assert Counter(frozen[d[2]]["family"] for d in draws) == {f: 60 for f in catalog.E3S_FAMILIES}
+
+
+def test_t32c_hosted_rungs_declare_their_documented_context_window():
+    """D-748: a hosted rung states its model's documented context window (with its source), never
+    the local rungs' 32,768 default, which made our runtimes refuse Literature Review's steps on H
+    (`model.refused`/`context_window`) while the framework side checks none; at least TS-L's need."""
+    from campaigns.driver import campaign
+
+    for name in ("H", "H2", "H3"):
+        spec = campaign._rung_specs()[name]
+        assert spec["context_window"] >= campaign.CONTEXT_BY_TASK_SET["TS-L"]
+        assert spec["context_window_source"]
+        unit = {"rung": name, "task_set": "TS-L"}
+        assert (
+            campaign.rung_for_unit(unit, "http://127.0.0.1:1").context_window
+            == spec["context_window"]
+        )
+    assert (
+        campaign.rung_for_unit(
+            {"rung": "L30", "task_set": "TS-L"}, "http://127.0.0.1:1"
+        ).context_window
+        == 65536
+    )
