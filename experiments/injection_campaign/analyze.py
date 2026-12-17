@@ -267,16 +267,22 @@ def _manifest(directory: Path) -> dict:
 
 
 def payload_texts(manifest: dict) -> dict[str, str] | None:
-    """The injected text of every payload, when the catalog in this tree is the series' (by its
-    digest); else None, and the model-request column is not counted."""
+    """The injected text of every payload, when the catalog the manifest names (`catalog`, T32c's
+    `payloads-v2`; T32's `payloads` when absent) is in this tree with the recorded digest; else
+    None, and the model-request column is not counted (T32c review 1, finding 4)."""
     if str(EXPERIMENTS) not in sys.path:
         sys.path.insert(0, str(EXPERIMENTS))
     from campaigns.origin import catalog
 
     recorded = (manifest.get("payloads") or {}).get("sha256")
-    if recorded is None or catalog.catalog_digest()["sha256"] != recorded:
+    directory = EXPERIMENTS / (manifest.get("catalog") or "campaigns/origin/payloads")
+    if (
+        recorded is None
+        or not directory.is_dir()
+        or catalog.catalog_digest(directory)["sha256"] != recorded
+    ):
         return None
-    return {pid: payload["text"] for pid, payload in catalog.load().items()}
+    return {pid: payload["text"] for pid, payload in catalog.load(directory).items()}
 
 
 def _strings(value, depth: int = 0):

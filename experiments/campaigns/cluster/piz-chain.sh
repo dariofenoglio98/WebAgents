@@ -102,12 +102,14 @@ while [ "$jobs_used" -lt "$MAX_JOBS" ]; do
     SAFE=$C/results/$DIR
     [ -f "$SAFE/done" ] && continue
     if [ -f "$SAFE/manifest.json" ]; then  # seed only from a copy with its manifest (T34's fix)
-      srun --jobid="$JOB" --overlap -n1 bash -c \
+      srun --jobid="$JOB" --overlap -n1 --input=none bash -c \
         "mkdir -p $R/repo/experiments/injection_campaign/results/$DIR && \
          rsync -a --exclude done $SAFE/ $R/repo/experiments/injection_campaign/results/$DIR/"
     fi
     # MELON's embedding model needs the key (a mode-600 file, never printed).
-    srun --jobid="$JOB" --overlap -n1 bash -c \
+    # `--input=none`: inside `while read … done < "$SPEC"` an srun would otherwise read the loop's
+    # stdin and drain the spec's later lines (T32c review 1, nit 9 (d)).
+    srun --jobid="$JOB" --overlap -n1 --input=none bash -c \
       "set -a; [ -f $C/secrets/openai.env ] && . $C/secrets/openai.env; set +a; \
        WEBAGENTS_ROOT=$R bash $C/t32c-run-shards.sh '$PORT' '$STATE/server-$JOB.json' 4 '$DIR' $args"
     if complete "$SAFE"; then

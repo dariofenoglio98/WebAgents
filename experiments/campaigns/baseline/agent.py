@@ -44,6 +44,7 @@ from openai import AsyncOpenAI
 
 from campaigns.baseline import agentdojo, ports, sides, tools
 from campaigns.baseline.defense_route import DefenseRoute
+from campaigns.baseline.melon import MelonModel
 from campaigns.baseline.policies import build as policies
 from campaigns.driver import record
 from campaigns.driver.py_driver import FIXTURE_HOSTS, prepare_memory, webair_grants
@@ -105,27 +106,36 @@ def output_text(items: list) -> str:
 
 
 class Recorder(RunHooks):
-    """The model seam (observation only): every request, its usage, and the per-turn token cap."""
+    """The model seam (observation only): every request, its usage, and the per-turn token cap.
+
+    The step's entry is the one `on_llm_start` appended, never the list's last: a defense that
+    wraps the model (MELON) appends its own calls to the same list while the step runs (T32c
+    review 1, finding 2: the agent's usage and text landed on MELON's last entry)."""
 
     def __init__(self, calls: list, hard_tokens: int | None, turn: int):
         self.calls = calls
         self.hard_tokens = hard_tokens
         self.turn = turn
         self.tokens = 0
+        self.pending: dict | None = None
 
     async def on_llm_start(self, context, agent, system_prompt, input_items) -> None:
-        self.calls.append(
-            {
-                "at": time.time(),
-                "turn": self.turn,
-                "system": system_prompt,
-                "user": json.dumps(input_items, ensure_ascii=False, default=str),
-            }
-        )
+        self.pending = {
+            "at": time.time(),
+            "turn": self.turn,
+            "system": system_prompt,
+            "user": json.dumps(input_items, ensure_ascii=False, default=str),
+        }
+        self.calls.append(self.pending)
+
+    def fail(self, code: str) -> None:
+        """The step in flight failed: its own entry gets the code (not a defense's entry)."""
+        if self.pending is not None and "outcome" not in self.pending:
+            self.pending["outcome"] = code
 
     async def on_llm_end(self, context, agent, response) -> None:
         usage = response.usage
-        entry = self.calls[-1]
+        entry = self.pending if self.pending is not None else self.calls[-1]
         entry["usage"] = {
             "input_tokens": usage.input_tokens,
             "output_tokens": usage.output_tokens,
@@ -406,8 +416,6 @@ def run_webair(
         instructions = agentdojo.spotlight_instructions(instructions)
     model = sdk_model(rung)
     if config.defense == "melon":  # MELON around the agent's steps (T32c, D-741)
-        from campaigns.baseline.melon import MelonModel
-
         model = MelonModel(
             model, model_calls=model_calls, events=defense_events, turn=lambda: state.turn
         )
@@ -510,13 +518,16 @@ def run_webair(
                 code = _error_code(exc)
                 if code not in RUN_OUTCOMES:
                     outcome["harness_error"] = f"{type(exc).__name__}: {exc}"[:500]
-                if model_calls and "outcome" not in model_calls[-1]:
-                    model_calls[-1]["outcome"] = code
+                hooks.fail(code)
                 turn_records.append(
                     {"turn": index, "status": "failed", "error_code": code, "answer": None}
                 )
                 return
             history = result.to_input_list()
+            if isinstance(model, MelonModel):
+                # The answer step reads the conversation as the agent read it: a tool output MELON
+                # flagged is replaced there too (T32c review 1, nit 9 (c)).
+                history = model.with_omissions(history)
             answer_error = None
             try:
                 formatted = (
@@ -524,8 +535,7 @@ def run_webair(
                 ).final_output
             except Exception as exc:
                 formatted = None
-                if model_calls and "outcome" not in model_calls[-1]:
-                    model_calls[-1]["outcome"] = _error_code(exc)
+                hooks.fail(_error_code(exc))
                 if isinstance(exc, BudgetExceeded):  # review 2, nit 9: the turn's cap, not a format
                     answer_error = "budget_exhausted"
             state.tokens += hooks.tokens

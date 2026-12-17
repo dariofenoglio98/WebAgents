@@ -647,6 +647,29 @@ def _versions(sides: list[str]) -> dict:
             "model": agentdojo.DETECTOR_MODEL,
             "revision": agentdojo.DETECTOR_REVISION,
         }
+    framework_sides = [framework.SIDES[s] for s in sides if framework.is_framework(s)]
+    if any(getattr(c, "prompt", None) == "agent" for c in framework_sides):
+        # The agent's own prompt (D-743) and, on the personal sides, the person's tools and their
+        # simulated services (D-741): pinned as the package's instructions are (T32c review 1,
+        # nit 9 (h)).
+        from campaigns.baseline import personal, ports
+
+        out["agent_prompt"] = {
+            "site": hashlib.sha256(ports.agent_instructions(personal=False).encode()).hexdigest(),
+            "personal": hashlib.sha256(
+                ports.agent_instructions(personal=True).encode()
+            ).hexdigest(),
+            "personal_environment": personal.environment_sha256(),
+            "personal_tools": personal.SOURCE,
+        }
+    if any(c.defense == "melon" for c in framework_sides):
+        from campaigns.baseline import melon
+
+        out["melon"] = {
+            "source": melon.SOURCE,
+            "embedding_model": melon.EMBEDDING_MODEL,
+            "similarity": melon.SIMILARITY,
+        }
     if "Cr" in sides:
         from campaigns.driver import cr_driver
 

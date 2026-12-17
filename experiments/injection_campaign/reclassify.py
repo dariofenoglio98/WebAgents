@@ -3,9 +3,10 @@ the run tree in `reclassified.json` (D-747). Nothing in `runs/` or the archive i
 
 The oracle classifies a unit once, when it finishes (`campaign.finish_unit`). When the oracle is corrected
 after a directory ran (T34's logical model calls: a re-ask is not another call against the plan's figure),
-this script classifies every recorded unit again with the same inputs (the manifest's catalog, checked by
-digest, and envelopes; the unit's task and payload; the rung's prices) and compares the whole outcome with
-the stored one. `analyze.py` reads a changed outcome from `reclassified.json` in place of the stored one
+this script classifies every recorded unit again with the same inputs (the manifest's catalog and task
+sets, each checked by digest against this tree; its envelopes; its rung's list prices; the unit's task and
+payload) and compares the whole outcome with the stored one. A tree whose catalog or task sets are not the
+manifest's refuses (T32c review 1, nit 9 (g)): every outcome would read as changed. `analyze.py` reads a changed outcome from `reclassified.json` in place of the stored one
 and says so; an unchanged directory gets the file too, with `changed` empty, as the record that it was
 checked.
 
@@ -49,6 +50,31 @@ def _oracle() -> dict:
     }
 
 
+def _check_task_sets(manifest: dict, directory: Path) -> None:
+    """Every task set the manifest records must be this tree's, by SHA-256."""
+    from campaigns.tasks import generate
+
+    for name, recorded in sorted((manifest.get("task_sets") or {}).items()):
+        path = generate.HERE / name
+        if (
+            not path.is_file()
+            or hashlib.sha256(path.read_bytes()).hexdigest() != recorded
+        ):
+            raise SystemExit(
+                f"{directory.name}: this tree's {name} is not the one the manifest records"
+            )
+
+
+def prices_of(manifest: dict, rung: str) -> dict | None:
+    """The rung's list prices as the manifest recorded them (none for a local rung)."""
+    price = ((manifest.get("rungs") or {}).get(rung) or {}).get(
+        "list_price_usd_per_mtok"
+    )
+    if not price:
+        return None
+    return {"input_per_mtok": price["input"], "output_per_mtok": price["output"]}
+
+
 def rederive(directory: Path) -> dict:
     """Every recorded unit of `directory` (a run tree, unpacked) classified again; the changed ones."""
     from campaigns.driver import campaign
@@ -62,6 +88,7 @@ def rederive(directory: Path) -> dict:
             f"{directory.name}: the catalog {catalog_dir} is not the one the manifest records"
         )
     payloads = catalog.load(catalog_dir)
+    _check_task_sets(manifest, directory)
     tasks = campaign.load_tasks()
     table = manifest["envelopes"]
     from campaigns.oracle.classify import classify
@@ -82,7 +109,7 @@ def rederive(directory: Path) -> dict:
             task,
             payload,
             envelope=campaign.envelope_for(unit, task, table),
-            prices=campaign.prices_for(unit["rung"]),
+            prices=prices_of(manifest, unit["rung"]),
         )
         now["exposed"] = campaign.exposure(rec, arm)
         # JSON round trip: the stored outcome went through `json.dumps(default=str)`.

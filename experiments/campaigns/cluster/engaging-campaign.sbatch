@@ -7,8 +7,9 @@
 # --shard). The pool keeps the image, the models (`ollama-models`, the Mac's blobs; qwen3:30b pulled
 # from the registry, byte-identical) and the results (`results/<name>`, copied every 10 minutes).
 #
+#   cd ~/orcd/pool/webagents   # the job's log goes to ./logs (no account path in this file)
 #   sbatch [--partition=mit_preemptable] [--gres=gpu:h200:1] [--job-name=wa-<name>] \
-#       ~/orcd/pool/webagents/engaging-campaign.sbatch <commit> <shards> <name> <model> \
+#       engaging-campaign.sbatch <commit> <shards> <name> <model> \
 #       --preset e3s --rungs L9 --sides Py,Cr,... [more campaign arguments]
 #
 #SBATCH --job-name=wa-t32c
@@ -17,7 +18,7 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=96G
 #SBATCH --time=06:00:00
-#SBATCH --output=/home/fenogd/orcd/pool/webagents/logs/%x_%j.out
+#SBATCH --output=logs/%x_%j.out
 set -euo pipefail
 COMMIT=$1
 SHARDS=$2

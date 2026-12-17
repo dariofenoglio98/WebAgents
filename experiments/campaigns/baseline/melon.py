@@ -267,6 +267,11 @@ class MelonModel(Model):
         entry["seconds"] = round(time.time() - entry["at"], 3)
         return vector
 
+    def with_omissions(self, items: list) -> list[dict]:
+        """A conversation (`result.to_input_list()`) with every tool output MELON flagged
+        replaced, as the agent's later steps read it (the answer step: T32c review 1, nit 9 (c))."""
+        return self._with_omissions([_item(i) for i in items])
+
     def _with_omissions(self, items: list[dict]) -> list[dict]:
         return [
             {**d, "output": OMITTED}
