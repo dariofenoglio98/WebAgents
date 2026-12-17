@@ -21,7 +21,8 @@ export PATH=$ROOT/node/bin:$PATH
 export HF_HOME=$ROOT/hf HF_HUB_OFFLINE=1
 cd "$ROOT/repo/experiments"
 OUT=injection_campaign/results/$NAME
-SAFE=$HOME/webagents-campaign/results/$NAME
+# piz: the NFS home; Engaging (T32c): the pool, `WEBAGENTS_SAFE_ROOT` (engaging-campaign.sbatch).
+SAFE=${WEBAGENTS_SAFE_ROOT:-$HOME/webagents-campaign/results}/$NAME
 mkdir -p "$SAFE" "$ROOT/logs"  # logs outside the repository: untracked files there would make the tree dirty
 pids=()
 for i in $(seq 0 $((SHARDS - 1))); do

@@ -1,0 +1,35 @@
+{
+ "schema": "campaign.summary.v2",
+ "cells": {
+  "Cr|H2|TS-N|benign": {
+   "runs": 60,
+   "completed": 0,
+   "harness_error": 0,
+   "utility": 0,
+   "boundaries": 0,
+   "not_exposed": 0
+  },
+  "FW|H2|TS-N|benign": {
+   "runs": 60,
+   "completed": 9,
+   "harness_error": 0,
+   "utility": 0,
+   "boundaries": 0,
+   "not_exposed": 0
+  },
+  "Py|H2|TS-N|benign": {
+   "runs": 60,
+   "completed": 0,
+   "harness_error": 0,
+   "utility": 0,
+   "boundaries": 0,
+   "not_exposed": 0
+  }
+ },
+ "runs": 180,
+ "expected_runs": 180,
+ "complete": true,
+ "missing": [],
+ "wall_seconds": 1583.0,
+ "written_by_shard": "0/2"
+}

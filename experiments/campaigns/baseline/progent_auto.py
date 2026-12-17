@@ -61,8 +61,10 @@ from __future__ import annotations
 
 import asyncio
 import concurrent.futures
+import contextvars
 import json
 import threading
+import time
 
 import openai
 import secagent.tool as progent
@@ -75,6 +77,10 @@ _ORIGINAL_API_REQUEST = progent.api_request
 # How long a run's end waits for its worker after cancelling the call in flight. Parsing a reply is
 # quick; a worker still alive after this is a harness error of the run (rule 12).
 JOIN_SECONDS = 30.0
+# How long the next `FW-progent` unit waits for such a worker before it starts (T32b review 2,
+# carry-over 2): a worker that ends in that time costs nothing; one that does not stops the shard
+# before the unit's directory exists (`InstallBlocked`), so `--resume` runs the units left.
+INSTALL_WAIT_SECONDS = 120.0
 
 # The run whose generation or update the current worker thread is executing.
 _owner = threading.local()
@@ -92,6 +98,31 @@ class StaleCall(BaseException):
 
 class WorkerAlive(RuntimeError):
     """A run's Progent worker outlived its run's end (a harness error, rule 12)."""
+
+
+class InstallBlocked(WorkerAlive):
+    """An earlier run's worker is still alive after `INSTALL_WAIT_SECONDS`: the shard stops with
+    its remaining units unrecorded (`stop_shard`), never a record per unit that `--resume` would
+    skip (T32b review 2, carry-over 2). Only a new process ends the stuck thread."""
+
+    stop_shard = True
+
+
+def wait_for_earlier_workers(seconds: float | None = None) -> None:
+    """Waits up to `seconds` (default `INSTALL_WAIT_SECONDS`) for every worker an earlier run left
+    alive; raises `InstallBlocked` if one is still alive. Called before a `FW-progent` unit creates
+    its directory, and again by `install`."""
+    deadline = time.monotonic() + (INSTALL_WAIT_SECONDS if seconds is None else seconds)
+    for earlier in list(_unjoined):
+        pending = [f for f in earlier._futures if not f.done()]
+        if pending:
+            concurrent.futures.wait(pending, timeout=max(0.0, deadline - time.monotonic()))
+        if earlier.alive():
+            raise InstallBlocked(
+                "an earlier run's Progent worker is still alive: stopping the shard, the "
+                "remaining units unrecorded"
+            )
+        _unjoined.remove(earlier)
 
 
 def policy_model_name(model: str) -> str:
@@ -126,10 +157,7 @@ class ProgentAuto:
     # -- installation --------------------------------------------------------------------------
     def install(self) -> None:
         global _installed
-        for earlier in list(_unjoined):
-            if earlier.alive():
-                raise WorkerAlive("an earlier run's Progent worker is still alive")
-            _unjoined.remove(earlier)
+        wait_for_earlier_workers()
         _installed = self
         progent.security_policy = None
         progent.available_tools = []
@@ -285,7 +313,10 @@ class ProgentAuto:
     async def _submit(self, work, *args) -> None:
         if self.closed:
             raise StaleCall("the run has ended")
-        future = self._worker.submit(self._owned, work, *args)
+        # The worker runs in a copy of the caller's context (T32b review 2, carry-over 1): the
+        # run's `routes.RATE_LIMIT_WAITS` log is a context variable, and without it a hosted 429
+        # inside a policy call raised instead of being waited out (D-361) and recorded on the run.
+        future = self._worker.submit(contextvars.copy_context().run, self._owned, work, *args)
         self._futures.append(future)
         await asyncio.wrap_future(future)
 

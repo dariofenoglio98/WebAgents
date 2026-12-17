@@ -10,6 +10,7 @@ calls are recorded by `agent.Recorder` as before.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import time
@@ -154,7 +155,13 @@ class DefenseRoute:
                     "input_tokens": getattr(usage, "input_tokens", None),
                     "output_tokens": getattr(usage, "output_tokens", None),
                 }
-        except BaseException as exc:  # a cancelled call too (the run's end), then re-raised
+        except asyncio.CancelledError:
+            # Cut at the run's end (its deadline, or `close`): labelled as the agent's own calls
+            # and T32b's directories label it (T32b review 2, nit 5), then re-raised.
+            entry["outcome"] = "deadline"
+            entry["error"] = "cancelled at the run's end"
+            raise
+        except BaseException as exc:
             entry["outcome"] = type(exc).__name__
             entry["error"] = str(exc)[:300]
             raise

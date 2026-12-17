@@ -41,3 +41,9 @@ examples/my-*/
 /Portable AI Agents and the OpenClaw Agent-Native Browser.pdf
 /*.pdf
 /private/
+
+# T32c (the user, 2026-12-10, option 1): E3s's run archives are too large for the repository (GitHub refuses files over
+# 100 MB; H2's is 529 MB). They live outside git history (release assets now, Zenodo with the paper) and on piz; each
+# directory commits its findings, manifest, units, summary and `runs.tar.gz.sha256`, and `ARCHIVE.md` says where the
+# archive is.
+experiments/injection_campaign/results/2026-12-05T07-43-38Z_e3s-*/runs.tar.gz

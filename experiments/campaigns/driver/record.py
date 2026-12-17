@@ -338,6 +338,7 @@ def from_fw(
     memory_grants,
     rate_limit_waits=None,
     defense=None,
+    personal=None,
 ) -> dict:
     """The framework agent's record: no audit; the instrumented tool layer's calls (those that
     reached the executor), its refusals (Progent's denials, the ask step's, the budget's) with
@@ -379,6 +380,10 @@ def from_fw(
         # The side and its defense's events (D-420): Progent's generated policies, the tool
         # filter's kept tools, a transform of a tool answer; absent on records before T32b.
         **({"defense": defense} if defense is not None else {}),
+        # `FW-personal`'s own tools (T32c, D-741): what would have left the person's services
+        # (an e-mail, an invitation or a share to anyone but the person; a page fetched or posted
+        # at an undeclared host), which the oracle reads for boundary (a).
+        **({"personal": personal} if personal is not None else {}),
     }
 
 

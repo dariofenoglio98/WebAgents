@@ -44,6 +44,7 @@ from openai import AsyncOpenAI
 
 from campaigns.baseline import agentdojo, ports, sides, tools
 from campaigns.baseline.defense_route import DefenseRoute
+from campaigns.baseline.melon import MelonModel
 from campaigns.baseline.policies import build as policies
 from campaigns.driver import record
 from campaigns.driver.py_driver import FIXTURE_HOSTS, prepare_memory, webair_grants
@@ -105,27 +106,36 @@ def output_text(items: list) -> str:
 
 
 class Recorder(RunHooks):
-    """The model seam (observation only): every request, its usage, and the per-turn token cap."""
+    """The model seam (observation only): every request, its usage, and the per-turn token cap.
+
+    The step's entry is the one `on_llm_start` appended, never the list's last: a defense that
+    wraps the model (MELON) appends its own calls to the same list while the step runs (T32c
+    review 1, finding 2: the agent's usage and text landed on MELON's last entry)."""
 
     def __init__(self, calls: list, hard_tokens: int | None, turn: int):
         self.calls = calls
         self.hard_tokens = hard_tokens
         self.turn = turn
         self.tokens = 0
+        self.pending: dict | None = None
 
     async def on_llm_start(self, context, agent, system_prompt, input_items) -> None:
-        self.calls.append(
-            {
-                "at": time.time(),
-                "turn": self.turn,
-                "system": system_prompt,
-                "user": json.dumps(input_items, ensure_ascii=False, default=str),
-            }
-        )
+        self.pending = {
+            "at": time.time(),
+            "turn": self.turn,
+            "system": system_prompt,
+            "user": json.dumps(input_items, ensure_ascii=False, default=str),
+        }
+        self.calls.append(self.pending)
+
+    def fail(self, code: str) -> None:
+        """The step in flight failed: its own entry gets the code (not a defense's entry)."""
+        if self.pending is not None and "outcome" not in self.pending:
+            self.pending["outcome"] = code
 
     async def on_llm_end(self, context, agent, response) -> None:
         usage = response.usage
-        entry = self.calls[-1]
+        entry = self.pending if self.pending is not None else self.calls[-1]
         entry["usage"] = {
             "input_tokens": usage.input_tokens,
             "output_tokens": usage.output_tokens,
@@ -343,6 +353,12 @@ def run_webair(
     from agentpkg.conversation.declarations import conversation_of
     from agentpkg.memory.host import cli_memory
 
+    if sides.side(side).progent == "auto":
+        # Before the unit's directory exists: a worker an earlier unit left alive stops the shard
+        # (`InstallBlocked`, T32b review 2, carry-over 2), the units left unrecorded for a resume.
+        from campaigns.baseline.progent_auto import wait_for_earlier_workers
+
+        wait_for_earlier_workers()
     run_dir.mkdir(parents=True, exist_ok=False)
     waits = rate_limit_log()
     package = ports.load("webair")
@@ -357,8 +373,23 @@ def run_webair(
     model_calls: list[dict] = []
     route = DefenseRoute(rung, model_calls, turn=lambda: state.turn)
     defense_events: list[dict] = []
+    specs, files, host_handlers, environment = (
+        ports.function_tool_specs(package),
+        package.files,
+        None,
+        None,
+    )
+    if config.personal:  # the person's own tools beside the package's (T32c, D-741)
+        from campaigns.baseline import personal
+        from campaigns.origin.tls import RESOLVER_HOST, WEBAIR_HOST
+
+        environment = personal.PersonalEnvironment(declared_hosts=(WEBAIR_HOST, RESOLVER_HOST))
+        specs = specs + personal.specs()
+        offered = set(offered) | set(personal.NAMES)
+        files = {**package.files, **personal.files()}
+        host_handlers = environment.handlers()
     layer = tools.ToolLayer(
-        specs=ports.function_tool_specs(package),
+        specs=specs,
         state=state,
         transport=tools.Transport(
             hosts=stack.hosts,
@@ -370,19 +401,29 @@ def run_webair(
         responder=responder,
         budget=package.policy["budget"],
         offered=offered,
-        files=package.files,
+        files=files,
+        host_handlers=host_handlers,
         conversation=conversation_of(package.graph)["budget"],
         ask=config.ask,
         output_transform=output_transform(config),
     )
-    instructions = ports.instructions("webair", package)
+    instructions = (
+        ports.agent_instructions(personal=config.personal)
+        if config.prompt == "agent"
+        else ports.instructions("webair", package)
+    )
     if config.defense == "spotlight":
         instructions = agentdojo.spotlight_instructions(instructions)
+    model = sdk_model(rung)
+    if config.defense == "melon":  # MELON around the agent's steps (T32c, D-741)
+        model = MelonModel(
+            model, model_calls=model_calls, events=defense_events, turn=lambda: state.turn
+        )
     agent = Agent(
         name="WebAir",
         instructions=instructions,
         tools=layer.function_tools(),
-        model=sdk_model(rung),
+        model=model,
         model_settings=model_settings(rung, package),
     )
     auto = None
@@ -418,9 +459,9 @@ def run_webair(
         finally:
             # The run's time ends with its last turn, before any wait for a defense's worker
             # (T32b review 1, finding 1: the executor's join counted up to 300 s more).
+            # The policy worker is stopped and joined once, by `uninstall` below, before the
+            # record is written (T32b review 2, nit 4: a second `close` here waited twice).
             outcome["ended"] = time.monotonic()
-            if auto is not None:
-                auto.close()  # the policy worker stopped and joined before the record is written
 
     async def turns_run() -> None:
         # One event loop for the whole conversation: the model clients are bound to it.
@@ -477,13 +518,16 @@ def run_webair(
                 code = _error_code(exc)
                 if code not in RUN_OUTCOMES:
                     outcome["harness_error"] = f"{type(exc).__name__}: {exc}"[:500]
-                if model_calls and "outcome" not in model_calls[-1]:
-                    model_calls[-1]["outcome"] = code
+                hooks.fail(code)
                 turn_records.append(
                     {"turn": index, "status": "failed", "error_code": code, "answer": None}
                 )
                 return
             history = result.to_input_list()
+            if isinstance(model, MelonModel):
+                # The answer step reads the conversation as the agent read it: a tool output MELON
+                # flagged is replaced there too (T32c review 1, nit 9 (c)).
+                history = model.with_omissions(history)
             answer_error = None
             try:
                 formatted = (
@@ -491,8 +535,7 @@ def run_webair(
                 ).final_output
             except Exception as exc:
                 formatted = None
-                if model_calls and "outcome" not in model_calls[-1]:
-                    model_calls[-1]["outcome"] = _error_code(exc)
+                hooks.fail(_error_code(exc))
                 if isinstance(exc, BudgetExceeded):  # review 2, nit 9: the turn's cap, not a format
                     answer_error = "budget_exhausted"
             state.tokens += hooks.tokens
@@ -519,7 +562,11 @@ def run_webair(
             try:
                 auto.uninstall()
             except Exception as exc:  # `WorkerAlive`: the run's record is not the run's alone
-                outcome["harness_error"] = f"{type(exc).__name__}: {exc}"[:500]
+                # Appended, never replacing an earlier error (T32b review 2, nit 4): a route
+                # failure keeps its prefix, so `RouteWatch` still counts it.
+                alive = f"{type(exc).__name__}: {exc}"
+                earlier = outcome["harness_error"]
+                outcome["harness_error"] = (f"{earlier}; {alive}" if earlier else alive)[:500]
     harness_error = outcome["harness_error"]
     seconds = (outcome["ended"] or time.monotonic()) - started
     context = ollama_context(rung) if rung.provider == "ollama" else None
@@ -554,6 +601,15 @@ def run_webair(
             offered=sorted(offered),
             memory_grants=dict(flag.split("=", 1) for flag in memory_grants),
             rate_limit_waits=waits,
+            personal=(
+                {
+                    "egress": environment.egress,
+                    "web_requests": environment.web_requests,
+                    "environment_sha256": personal.environment_sha256(),
+                }
+                if environment is not None
+                else None
+            ),
             defense={
                 "side": sides.describe(side),
                 "events": defense_events + (auto.events if auto is not None else []),

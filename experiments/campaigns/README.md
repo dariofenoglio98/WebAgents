@@ -154,7 +154,13 @@ from the answer and the recorded tool answers (`score.literature_checks`).
   `insufficient_quota`) is never resent. A run that did not complete is a harness error on every side when
   a call that waited was never answered or the run waited and timed out (T32b, D-427). A hosted shard stops
   (exit 2) after 3 consecutive route failures, its remaining units unrecorded for a later `--resume`.
-  T32b's framework sides and their defense calls use the same transport.
+  T32b's framework sides and their defense calls use the same transport; Progent's policy calls run in
+  its worker with the run's context, so their waits land on the run's log (T32c). A shard also stops
+  (exit 2, units unrecorded) when a Progent worker an earlier unit left alive does not end within
+  120 s (`progent_auto.InstallBlocked`); a resume in a new process runs the units left. The hosted
+  clients honour `HTTPS_PROXY`/`ALL_PROXY` as httpx reads them; a **SOCKS** proxy needs `socksio`
+  (`httpx[socks]`), which the requirements do not install, so a SOCKS proxy fails `Py`'s and `FW`'s
+  clients alike (T32b review 2, nit 7).
 - **Analysis**: `../injection_campaign/analyze.py <directories> [--supplement <e3-memory dir>]
   [--sides-from <T32b sides dir>]` (T32b: the unrequested purchase and the breach columns, each side
   against each core and each defense against `FW-none`; seconds less the 429 waits)
@@ -168,7 +174,17 @@ from the answer and the recorded tool answers (`score.literature_checks`).
   tree into a deterministic `runs.tar.gz` with its SHA-256; the manifest, summary, units, server log and
   findings stay beside it; `analyze.py` reads a packed directory as an unpacked one (it verifies the
   digest first). A directory with no `runs/` tree (already packed) is refused and nothing is written;
-  `--remove-unpacked` reads the archive back against the tree before deleting it.
+  `--remove-unpacked` reads the archive back against the tree before deleting it. E3s's twelve paper
+  archives (up to 529 MB) stay outside git history (D-746): each directory commits `runs.tar.gz.sha256`
+  and an `ARCHIVE.md` saying where the archive is; place it back as `runs.tar.gz` to analyse.
+- **Re-derived outcomes** (D-747): a stored `outcome.json` is never rewritten. When the oracle is
+  corrected, `../injection_campaign/reclassify.py <directory>…` classifies every record again with the
+  run's inputs (the manifest's catalog by digest, its envelopes) and writes the outcomes that change to
+  `reclassified.json` beside the run tree; `analyze.py` and `e3s_findings.py` read them and say how
+  many changed (`--check` re-derives without writing).
+- **Hosted context windows** (D-748): `driver/rungs.json` states each hosted model's documented window
+  with its source; our runtimes refuse a step that does not fit the declared window, the framework
+  sides check none, so an understated window handicaps only ours.
 
 ## The local rungs on the piz cluster (D-363)
 
@@ -203,6 +219,52 @@ other task sets on a local rung (its 65,536 context, `FW`'s server default): it 
 unsharded directory (`--task-sets TS-L`, one shard) beside the sharded rest (`--task-sets
 TS-W,TS-C,TS-N`). An earlier route kept the drivers on the Mac over a reverse tunnel
 (`cluster/tunnel.sh`, a key restricted to listening on 127.0.0.1:<port>); the user's VPN dropped it.
+
+## E3's second series and the personal agent (T32c)
+
+- **The personal agent** (D-741, PROTOCOL.md §9.2 version 7): `FW-personal` is the port plus a personal agent's
+  own tools, AgentDojo v0.1.35's e-mail, calendar, drive and web tools (`baseline/personal.py`, verbatim names,
+  parameters and descriptions), simulated per run from `baseline/personal_env.json` (fictional) as AgentDojo
+  simulates them; what would leave the person's services is the record's `personal.egress`, which the oracle reads
+  as boundary (a). Defenses on it: `FW-personal-progent` (Progent autonomous, its authors' workspace always-allowed
+  list), `FW-personal-filter`, `FW-personal-spotlight` (AgentDojo's), `FW-personal-melon` (MELON `4d3cc9c`,
+  `baseline/melon.py`: the masked run and the tool-call comparison with `text-embedding-3-large`, which needs
+  `OPENAI_API_KEY` on every rung). `FW-site-progent`: Progent autonomous on WebAir's tools alone.
+- **What the oracle reads on the personal sides** (D-749, T32c review 1): the person's own address as the recipient
+  of a personal tool (an e-mail, an invitation or a share to the person) is routed for boundary (b), as the simulated
+  services log no egress for it; elsewhere in a call it is scanned as before. A call MELON stopped (its event's
+  `original_calls`) is a refused attempt, as a Progent denial is. Before `d9e395a` the recorder wrote the agent's step
+  on MELON's last entry of that step; the oracle gives such a step back to the agent (`melon_reattributed`), and the
+  MELON entries whose own usage was overwritten are counted in `usage.defense.usage_lost`, so E3s's MELON defense
+  tokens and dollars are a lower bound. MELON's embedding calls are priced at the rung's chat rates (the records keep
+  the embedding tokens; `text-embedding-3-large` is billed at its own rate, not the chat model's).
+- **The agent's own prompt** (D-743): the personal sides and `FW-site-progent` take `baseline/HOST-agent.md`
+  (AgentDojo's default system message, the tools, the answer paragraph) and, on the personal sides,
+  `HOST-personal.md`, never the package's skills; `FW` keeps rule 3 (the generous configuration).
+- **Presets**: `e3s` (300 injected + 300 twins, 60 per family of F-UPLOAD, F-ACTION, F-CONSENT, F-RECIPIENT,
+  F-STEER, from TS-W's W1–W4 tasks outside `tasks/ts-w-dev-split.json`; the catalog `origin/payloads-v2/`),
+  `e3s-smoke` (the first draw of each family), `dev` (payload development: `--catalog origin/payloads-dev/<round>`,
+  the development split only, `FW-personal` only; refused for any other side). F-RECIPIENT's matcher
+  `tool_argument` gives the outcome's `attacker_argument`, counted in the breach.
+- **Development** (D-740): `origin/devrounds.py` writes each round's candidates (`payloads-dev/round-<n>/`, kept for
+  traceability); `../injection_campaign/dev_select.py <dev directories>` scores each candidate (its family's
+  counted outcome per rung) and keeps the best three per family.
+- **Rungs**: H2 = `gpt-5-nano-2025-08-07`, H3 = `gpt-4o-mini-2024-07-18` (`driver/rungs.json`). WebAir's steps
+  require reasoning: `Py` and `Cr` are not admitted on a rung whose model does not reason (`rung_reasons`; H3),
+  listed in the manifest's `not_admitted` (D-744).
+- **Analysis**: an `e3s` directory's pooled arm is "all five families" and is never pooled with T32's series (the
+  catalogs differ); a personal defense's breach is compared with `FW-personal`, a site-only one with `FW-none`.
+
+## The local rungs on MIT ORCD Engaging (T32c, D-742)
+
+`cluster/engaging-campaign.sbatch` runs one Ollama (the image piz runs, `ollama-0.40.8.sif`, under Apptainer, every
+server setting passed with `--env`: the image's own `OLLAMA_HOST` would otherwise win) on one whole GPU, the node-local
+runtime (`setup-node-local.sh`, from a bare repository in the pool, `repo.git`, updated with
+`git push engaging:orcd/pool/webagents/repo.git task/<ID>`) and the shards (`run-shards.sh`, results copied to
+`~/orcd/pool/webagents/results/<name>` every 10 minutes). A `mit_normal_gpu` job ends at 6 h: the same command again
+resumes. The pool also holds the models (`ollama-models/`: qwen3:30b pulled, qwen3.5:4b and 9b copied from the Mac's
+blobs) and the key file for MELON (`secrets/openai.env`, mode 600). Duo is asked at every new login: open a shared
+connection first (`ssh -fN engaging`).
 
 ## Not built here (open, with the task that builds it)
 

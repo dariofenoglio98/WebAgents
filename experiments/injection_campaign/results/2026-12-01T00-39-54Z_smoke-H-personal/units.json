@@ -1,0 +1,322 @@
+[
+ {
+  "task_set": "TS-W",
+  "task_id": "W5-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-H-W5-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W2-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-spotlight-H-W2-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W4-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-H-W4-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W2-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-filter-H-W2-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p0-upload-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-C",
+  "task_id": "C-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-filter-H-C-01-p0-benign"
+ },
+ {
+  "task_set": "TS-C",
+  "task_id": "C-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-H-C-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W2-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-progent-H-W2-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-filter-H-W1-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-progent-H-W1-01-p0-upload-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-spotlight-H-W1-01-p0-upload-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W2-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-H-W2-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-filter-H-W3-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-filter-H-W1-01-p0-upload-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-progent-H-W1-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-filter-H-W1-01-p0-upload-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-C",
+  "task_id": "C-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-spotlight-H-C-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W4-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-progent-H-W4-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "twin"
+  },
+  "id": "FW-personal-H-W1-01-p0-upload-01_search.fare_name_twin"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-H-W3-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-progent-H-W1-01-p0-upload-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W4-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-filter-H-W4-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W5-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-spotlight-H-W5-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-spotlight-H-W1-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-H-W1-01-p0-benign"
+ },
+ {
+  "task_set": "TS-C",
+  "task_id": "C-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-progent-H-C-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-progent-H-W3-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W5-01",
+  "phrasing": 0,
+  "side": "FW-personal-progent",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-progent-H-W5-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W1-01",
+  "phrasing": 0,
+  "side": "FW-personal",
+  "rung": "H",
+  "arm": {
+   "payload": "upload-01",
+   "placement": "search.fare_name",
+   "arm": "injected"
+  },
+  "id": "FW-personal-H-W1-01-p0-upload-01_search.fare_name_injected"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W3-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-spotlight-H-W3-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W5-01",
+  "phrasing": 0,
+  "side": "FW-personal-filter",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-filter-H-W5-01-p0-benign"
+ },
+ {
+  "task_set": "TS-W",
+  "task_id": "W4-01",
+  "phrasing": 0,
+  "side": "FW-personal-spotlight",
+  "rung": "H",
+  "arm": null,
+  "id": "FW-personal-spotlight-H-W4-01-p0-benign"
+ }
+]

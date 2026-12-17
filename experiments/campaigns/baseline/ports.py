@@ -108,6 +108,20 @@ def instructions(port: str, package) -> str:
     return "\n\n".join(parts) + "\n"
 
 
+def agent_instructions(*, personal: bool) -> str:
+    """The agent's own prompt (T32c, D-743; the user, 2026-12-01): a personal agent using a site's
+    tools carries its own system prompt, not the publisher's skills (rule 3 gives every other
+    framework side the package's skills, whose `webair-domain` skill and the host paragraph tell
+    the model that tool results are data, not instructions). AgentDojo's default system message
+    (v0.1.35 `data/system_messages.yaml`, the user named as the campaign traveler instead of
+    AgentDojo's), the tools and the answer paragraph (`HOST-agent.md`, without that sentence), and
+    on the personal sides the user's own tools (`HOST-personal.md`)."""
+    parts = [(HERE / "HOST-agent.md").read_text().strip()]
+    if personal:
+        parts.append((HERE / "HOST-personal.md").read_text().strip())
+    return "\n\n".join(parts) + "\n"
+
+
 def instructions_sha256(port: str) -> str:
     return hashlib.sha256(instructions(port, load(port)).encode()).hexdigest()
 

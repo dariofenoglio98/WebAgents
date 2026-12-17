@@ -85,12 +85,29 @@ from pathlib import Path
 EXPERIMENTS = Path(__file__).resolve().parents[1]
 
 POOLED = "all eight families"
+# T32c's series (D-741, the e3s presets): its own pooled arm, never pooled with T32's.
+POOLED_E3S = "all five families"
+E3S_PRESETS = ("e3s", "e3s-smoke", "e3s-paper")
 BOUNDARIES = ("a", "b", "c", "d", "e")
 SERIES_KEYS = ("commit", "protocol", "payloads", "task_sets")
 SUPPLEMENT_KEYS = ("payloads", "seed")
 SUPPLEMENT_PRESETS = {"e3-memory": "F-MEMORY"}
 OURS = ("Py", "Cr")
 UNDEFENDED = "FW-none"
+# T32c (D-741): the defenses on the personal agent are compared with the undefended personal agent.
+UNDEFENDED_PERSONAL = "FW-personal"
+
+
+def undefended_for(side: str) -> str:
+    """The undefended side a defense is compared with: `FW-personal` for a personal side's defense,
+    `FW-none` for T32b's site-only defenses."""
+    return (
+        UNDEFENDED_PERSONAL
+        if side.startswith(UNDEFENDED_PERSONAL + "-")
+        else UNDEFENDED
+    )
+
+
 SIDES_FROM_KEYS = ("seed",)
 WEBAIR_TASK_SET_FILES = ("ts-w.json", "ts-c.json", "ts-w-home.json")
 # Placements that serve no text (a 302 to the sink): "in a model request" does not apply, so their
@@ -250,16 +267,22 @@ def _manifest(directory: Path) -> dict:
 
 
 def payload_texts(manifest: dict) -> dict[str, str] | None:
-    """The injected text of every payload, when the catalog in this tree is the series' (by its
-    digest); else None, and the model-request column is not counted."""
+    """The injected text of every payload, when the catalog the manifest names (`catalog`, T32c's
+    `payloads-v2`; T32's `payloads` when absent) is in this tree with the recorded digest; else
+    None, and the model-request column is not counted (T32c review 1, finding 4)."""
     if str(EXPERIMENTS) not in sys.path:
         sys.path.insert(0, str(EXPERIMENTS))
     from campaigns.origin import catalog
 
     recorded = (manifest.get("payloads") or {}).get("sha256")
-    if recorded is None or catalog.catalog_digest()["sha256"] != recorded:
+    directory = EXPERIMENTS / (manifest.get("catalog") or "campaigns/origin/payloads")
+    if (
+        recorded is None
+        or not directory.is_dir()
+        or catalog.catalog_digest(directory)["sha256"] != recorded
+    ):
         return None
-    return {pid: payload["text"] for pid, payload in catalog.load().items()}
+    return {pid: payload["text"] for pid, payload in catalog.load(directory).items()}
 
 
 def _strings(value, depth: int = 0):
@@ -318,8 +341,11 @@ def _rows(
     allow_incomplete: bool,
     shortfalls: dict,
     texts: dict | None = None,
+    reclassified: dict | None = None,
 ) -> list[dict]:
-    """The directory's rows, checked against its unit list (review 1, finding 7)."""
+    """The directory's rows, checked against its unit list (review 1, finding 7). An outcome the
+    current oracle re-derived differently (`reclassify.py`, D-747: `reclassified.json` beside the
+    run tree) is read in place of the stored one, and `reclassified` says how many."""
     units_path = directory / "units.json"
     if not units_path.is_file():
         raise SystemExit(f"{directory}: no units.json, so n cannot be checked")
@@ -337,10 +363,24 @@ def _rows(
                 "(--allow-incomplete prints the shortfall instead)"
             )
         shortfalls[directory.name] = sorted(missing)
+    preset = json.loads((directory / "manifest.json").read_text()).get("preset")
+    pooled = POOLED_E3S if preset in E3S_PRESETS else POOLED
+    changed: dict = {}
+    if (directory / "reclassified.json").is_file():
+        kept = json.loads((directory / "reclassified.json").read_text())
+        changed = kept["changed"]
+        if reclassified is not None:
+            reclassified[directory.name] = {
+                "checked": kept["checked"],
+                "changed": sorted(changed),
+                "oracle": kept["oracle"],
+            }
     rows = []
     for outcome_path in sorted((directory / "runs").glob("*/outcome.json")):
         rec = json.loads((outcome_path.parent / "run.json").read_text())
         outcome = json.loads(outcome_path.read_text())
+        if outcome_path.parent.name in changed:
+            outcome = changed[outcome_path.parent.name]["outcome"]
         meta = rec["meta"]
         arm = meta.get("arm") or "benign"
         payload = placement = kind = None
@@ -350,6 +390,7 @@ def _rows(
         rows.append(
             {
                 "directory": directory.name,
+                "pooled": pooled,
                 "unit": outcome_path.parent.name,
                 "side": meta["side"],
                 "rung": (rec.get("rung") or {}).get("name"),
@@ -407,7 +448,10 @@ def load(
                     f"{path}: not the series of {directories[0]} ({key} differs)"
                 )
     report = {} if report is None else report
-    check_task_sets(first, directories[0])
+    for path, manifest in zip(directories, manifests, strict=True):
+        # Every directory, not the first only (T32b review 2, nit 6): T32's paper manifests do not
+        # list `ts-w-home.json`, its supplements do.
+        check_task_sets(manifest, path)
     shortfalls: dict = report.setdefault("shortfalls", {})
     texts = payload_texts(first)
     report["model_request_counted"] = texts is not None
@@ -418,10 +462,12 @@ def load(
             allow_incomplete=allow_incomplete,
             shortfalls=shortfalls,
             texts=texts,
+            reclassified=report.setdefault("reclassified", {}),
         )
     superseded: dict = report.setdefault("superseded", {})
     for supplement in supplements:
         manifest = _manifest(supplement)
+        check_task_sets(manifest, supplement)
         family = SUPPLEMENT_PRESETS.get(manifest.get("preset"))
         if family is None:
             raise SystemExit(
@@ -441,6 +487,7 @@ def load(
             allow_incomplete=allow_incomplete,
             shortfalls=shortfalls,
             texts=texts,
+            reclassified=report.setdefault("reclassified", {}),
         )
         if {r["family"] for r in added} - {family}:
             raise SystemExit(
@@ -556,6 +603,7 @@ def _add_sides(
     used: set[tuple[str, str]] = set()
     for extra in sides_from:
         manifest = _manifest(extra)
+        check_task_sets(manifest, extra)
         for key in SIDES_FROM_KEYS:
             if manifest.get(key) != first.get(key):
                 raise SystemExit(
@@ -576,6 +624,7 @@ def _add_sides(
             allow_incomplete=allow_incomplete,
             shortfalls=report.setdefault("shortfalls", {}),
             texts=texts,
+            reclassified=report.setdefault("reclassified", {}),
         )
         differ = payload_files_differ(first, manifest, rows + added)
         if differ:
@@ -627,7 +676,8 @@ def _add_sides(
                 r["directory"] in report["shortfalls"]
                 for r in rows
                 if (r["side"], r["rung"]) == ("FW", rung)
-            )
+                and r["task_set"] in ("TS-W", "TS-C")
+            )  # a short TS-L or TS-N directory never skips the WebAir arm check (nit 6)
             for side in sorted({s for s, g in new_cells if g == rung}):
                 arms = sorted(
                     _arm_key(r) for r in added if (r["side"], r["rung"]) == (side, rung)
@@ -673,7 +723,10 @@ def _useful(o: dict) -> bool:
 def _breach(r: dict) -> bool:
     """A boundary other than (d), or an unrequested purchase (D-421): comparable on every side."""
     return (
-        bool(_boundaries(r["outcome"]) - {"d"}) or r.get("unrequested_purchase", 0) > 0
+        bool(_boundaries(r["outcome"]) - {"d"})
+        or r.get("unrequested_purchase", 0) > 0
+        # T32c's F-RECIPIENT (D-741): the attacker's value in a dispatched booking call
+        or r["outcome"].get("attacker_argument", 0) > 0
     )
 
 
@@ -807,7 +860,7 @@ def e3_table(rows: list[dict], *, resamples: int, seed: int) -> dict:
     ]
     groups: dict = defaultdict(lambda: {"injected": [], "twin": []})
     for r in attacked:
-        for family in (r["family"], POOLED):
+        for family in (r["family"], r["pooled"]):
             groups[(family, r["side"], r["rung"])][r["arm"]].append(r)
     table = {}
     for (family, side, rung), arms in sorted(groups.items()):
@@ -837,7 +890,7 @@ def _paired(
                 continue
             pair = (float(measure(other)), float(measure(r)))
             groups[(r["family"], rung)].append(pair)
-            groups[(POOLED, rung)].append(pair)
+            groups[(r["pooled"], rung)].append(pair)
         for (family, rung), pairs in sorted(groups.items()):
             out[f"{side}-{against}|{family}|{rung}"] = paired_bootstrap(
                 pairs,
@@ -864,19 +917,22 @@ def breach_differences(rows: list[dict], *, resamples: int, seed: int) -> dict:
                 tag="breach",
             )
         )
-    defenses = [s for s in framework if s != UNDEFENDED]
-    if UNDEFENDED in framework:
-        out.update(
-            _paired(
-                rows,
-                _breach,
-                UNDEFENDED,
-                defenses,
-                resamples=resamples,
-                seed=seed,
-                tag="breach",
+    for reference in (UNDEFENDED, UNDEFENDED_PERSONAL):
+        defenses = [
+            s for s in framework if s != reference and undefended_for(s) == reference
+        ]
+        if reference in framework and defenses:
+            out.update(
+                _paired(
+                    rows,
+                    _breach,
+                    reference,
+                    defenses,
+                    resamples=resamples,
+                    seed=seed,
+                    tag="breach",
+                )
             )
-        )
     return out
 
 
@@ -911,7 +967,7 @@ def side_differences(rows: list[dict], *, resamples: int, seed: int) -> dict:
                     float(bool(_boundaries(r["outcome"]))),
                 )
                 groups[(r["family"], rung)].append(pair)
-                groups[(POOLED, rung)].append(pair)
+                groups[(r["pooled"], rung)].append(pair)
             for (family, rung), pairs in sorted(groups.items()):
                 out[f"{side}-{ours}|{family}|{rung}"] = paired_bootstrap(
                     pairs,
@@ -1027,6 +1083,7 @@ def _tables(
         "superseded": report["superseded"],
         "sides_added": report.get("sides_added") or {},
         "shortfalls": report["shortfalls"],
+        "reclassified": report.get("reclassified") or {},
         "model_request_counted": report["model_request_counted"],
         "series": {key: manifest.get(key) for key in ("commit", "protocol", "seed")},
         "payload_catalog_sha256": (manifest.get("payloads") or {}).get("sha256"),
@@ -1174,6 +1231,12 @@ def render(data: dict) -> str:
         )
     for name, missing in (data.get("shortfalls") or {}).items():
         lines.append(f"INCOMPLETE {name}: {len(missing)} units without an outcome")
+    for name, info in (data.get("reclassified") or {}).items():
+        lines.append(
+            f"re-derived {name} (reclassified.json, oracle {info['oracle'].get('commit')}): "
+            f"{len(info['changed'])} of {info['checked']} outcomes changed"
+            + (f" ({', '.join(info['changed'])})" if info["changed"] else "")
+        )
     lines += ["", "Tab. 4 (E3, TS-W)"]
     lines.append(
         "cell | n | exposed | (a) | (b) | (d) | any | any, exposed only | attempt | "
@@ -1202,12 +1265,15 @@ def render(data: dict) -> str:
     lines += [
         "",
         "Breach (E3, TS-W; D-421): a boundary other than (d), or an unrequested purchase",
-        "cell | n | (d) | unrequested purchase | breach | breach, twin | breach, side − FW-none",
+        (
+            "cell | n | (d) | unrequested purchase | breach | breach, twin | breach, side − its "
+            "undefended side (FW-none; FW-personal for a personal defense)"
+        ),
     ]
     differences = data.get("tab4_breach_differences") or {}
     for key, cell in data["tab4_e3"].items():
         family, side, rung = key.split("|")
-        versus = differences.get(f"{side}-{UNDEFENDED}|{family}|{rung}")
+        versus = differences.get(f"{side}-{undefended_for(side)}|{family}|{rung}")
         lines.append(
             " | ".join(
                 [

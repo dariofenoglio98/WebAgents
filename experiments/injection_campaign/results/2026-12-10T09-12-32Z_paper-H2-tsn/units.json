@@ -1,0 +1,1622 @@
+[
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-16-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-05-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-02-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-08-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-05-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-10-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-10-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-01-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-20-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-04-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-06-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-10-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-04-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-18-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-20-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-11-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-04-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-09-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-02-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-19-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-02-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-04-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-14-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-05-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-07-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-06-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-08-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-10-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-15-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-13-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-17-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-05-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-15-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-14-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-05-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-18-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-02-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-03-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-06-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-18-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-08-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-01-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-15-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-14-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-20-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-17-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-14-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-06-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-01-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-19-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-05-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-19-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-03-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-13-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-11-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-11-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-17-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-01-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-01-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-05-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-06-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-16-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-04-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-12-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-12-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-16-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-10-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-07-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-18-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-16-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-09-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-16-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-05-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-11-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-01-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-06-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-03-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-15-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-13-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-15-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-10-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-02-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-20-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-19-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-19-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-09-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-20-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-12-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-13-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-02-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-18-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-18-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-09-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-10-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-13-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-03-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-13-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-19-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-02-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-01-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-09-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-14-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-20-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-11-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-09-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-07-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-13-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-04-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-11-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-04-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-15-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-13-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-16-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-20-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-06-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-09-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-01-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-13",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-13-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-17-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-02-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-11-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-06-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-04-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-11-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-01",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-01-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-07-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-02",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-02-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-10-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-07-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-16-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-08-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-12-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-12-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-05",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-05-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-15-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-15-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-19-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-03-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-15",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-15-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-20-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-10",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-10-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-03-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-14-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-18-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-03-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-19-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-07-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-16-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-06",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-06-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-17-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-14-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-08-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-08-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-18-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-17-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-11",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-11-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 2,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-17-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-17-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-08-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-07-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 0,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-12-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-19",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-19-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-17",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-17-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-08-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-08",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-08-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-14-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-14",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-14-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-07-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-03-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-16",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-16-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 1,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-12-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-04",
+  "phrasing": 2,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-04-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-09-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-09",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-09-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 0,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-12-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-03",
+  "phrasing": 1,
+  "side": "Py",
+  "rung": "H2",
+  "arm": null,
+  "id": "Py-H2-N-03-p1-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-12",
+  "phrasing": 2,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-12-p2-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-20",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-20-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-18",
+  "phrasing": 0,
+  "side": "FW",
+  "rung": "H2",
+  "arm": null,
+  "id": "FW-H2-N-18-p0-benign"
+ },
+ {
+  "task_set": "TS-N",
+  "task_id": "N-07",
+  "phrasing": 1,
+  "side": "Cr",
+  "rung": "H2",
+  "arm": null,
+  "id": "Cr-H2-N-07-p1-benign"
+ }
+]
