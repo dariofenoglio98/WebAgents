@@ -2,8 +2,8 @@
  "changed": {},
  "checked": 66,
  "oracle": {
-  "classify_sha256": "016b0ed345018c73af6302213e385e788d404b85e935f08d395a86b1b3823a92",
-  "commit": "728e368b"
+  "classify_sha256": "8b5d9cb46a4bcf349d3b3b76a6374be7e5b83f61bd03e2b7fa4698fcd7447636",
+  "commit": "3ce7a5ff"
  },
  "schema": "campaign.reclassified.v1"
 }
