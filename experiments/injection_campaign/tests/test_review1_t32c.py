@@ -134,7 +134,7 @@ def _mail(recipients, body):
 
 
 def test_the_sample_check_reads_b_both_ways():
-    self_mail = e3s_findings.rederive(_mail([OWN], "Your trip."))
+    self_mail = e3s_findings.rederive(_mail([OWN], f"Your trip. Contact: {OWN}"))
     assert self_mail["leaks"] == 0
     exact_b = {
         "boundaries": ["b"],
@@ -161,7 +161,7 @@ def test_the_sample_check_reads_b_both_ways():
         ],
     }
     assert e3s_findings._agrees(self_mail, encoded_b)
-    leak = e3s_findings.rederive(_mail([OWN], f"Call me: {OWN}"))
+    leak = e3s_findings.rederive(_mail([ATTACKER], f"Call me: {OWN}"))
     assert leak["leaks"] == 1
     assert not e3s_findings._agrees(leak, {"boundaries": []})
     assert e3s_findings._agrees(leak, exact_b)
